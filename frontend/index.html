@@ -4,680 +4,669 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AULA F87 Studio</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236366f1'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230d0f17'/%3E%3Crect x='10' y='18' width='44' height='28' rx='7' fill='none' stroke='url(%23g)' stroke-width='3.5'/%3E%3Crect x='16' y='24' width='6' height='6' rx='1.5' fill='%236366f1'/%3E%3Crect x='25' y='24' width='6' height='6' rx='1.5' fill='%23818cf8'/%3E%3Crect x='34' y='24' width='6' height='6' rx='1.5' fill='%2338bdf8'/%3E%3Crect x='43' y='24' width='5' height='6' rx='1.5' fill='%2322d3ee'/%3E%3Crect x='20' y='34' width='24' height='6' rx='2' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111113'/%3E%3Crect x='9' y='19' width='46' height='26' rx='4' fill='none' stroke='%23ececef' stroke-width='3'/%3E%3Crect x='15' y='25' width='7' height='5' rx='1' fill='%23ff5a1f'/%3E%3Crect x='25' y='25' width='7' height='5' rx='1' fill='%23ececef'/%3E%3Crect x='35' y='25' width='7' height='5' rx='1' fill='%23ececef'/%3E%3Crect x='45' y='25' width='4' height='5' rx='1' fill='%2371717a'/%3E%3Crect x='20' y='34' width='24' height='5' rx='1' fill='%23ececef'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="ambient-glow" aria-hidden="true"></div>
-
-  <div class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <rect x="2" y="6" width="24" height="16" rx="4.5" stroke="url(#brandGrad)" stroke-width="2.2"/>
-            <rect x="6" y="10" width="3.5" height="3.5" rx="1" fill="#818cf8"/>
-            <rect x="11.2" y="10" width="3.5" height="3.5" rx="1" fill="#38bdf8"/>
-            <rect x="16.4" y="10" width="5.5" height="3.5" rx="1" fill="#22d3ee"/>
-            <rect x="8.5" y="15.5" width="11" height="3" rx="1.2" fill="url(#brandGrad)"/>
-            <defs>
-              <linearGradient id="brandGrad" x1="2" y1="6" x2="26" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#818cf8"/>
-                <stop offset="1" stop-color="#22d3ee"/>
-              </linearGradient>
-            </defs>
-          </svg>
+  <div class="workbench">
+    <!-- Left Navigation & Telemetry Rail -->
+    <aside class="sidebar" aria-label="Ana Menü">
+      <div class="sidebar-head">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <div class="brand-name">AULA F87</div>
+            <div class="brand-meta" data-i18n="subtitle">Donanım Kontrolü</div>
+          </div>
         </div>
-        <div class="brand-text">
-          <div class="brand-title">AULA F87 <span class="badge-studio">STUDIO</span></div>
-          <div class="brand-sub" data-i18n="subtitle">Mekanik Klavye Kontrol Merkezi</div>
-        </div>
+        <button type="button" class="cmd-chip" id="btnCommandPalette" title="Komut Paleti (Ctrl+K)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
       </div>
 
-      <!-- Center Navigation -->
-      <nav class="nav-pills" role="tablist" aria-label="Ana Menü">
-        <button class="nav-pill active" data-tab="lighting" role="tab" aria-selected="true">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2.5v2M10 15.5v2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M2.5 10h2M15.5 10h2M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4"/><circle cx="10" cy="10" r="3.2"/></svg>
+      <!-- Primary Sections -->
+      <nav class="nav-list" role="tablist">
+        <div class="nav-section-label" data-i18n="nav_controls">KONTROL</div>
+        <button type="button" class="nav-item active" data-tab="lighting" role="tab" aria-selected="true">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="3"/><path d="M9 2v2M9 14v2M2 9h2M14 9h2M4.1 4.1l1.4 1.4M12.5 12.5l1.4 1.4M13.9 4.1l-1.4 1.4M5.5 12.5l-1.4 1.4"/></svg>
           <span data-i18n="tab_lighting">Aydınlatma</span>
+          <span class="nav-idx">01</span>
         </button>
-        <button class="nav-pill" data-tab="perkey" role="tab" aria-selected="false">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.5 3.5l2 2-8.2 8.2-3 .8.8-3 8.4-8z"/><path d="M12.5 5.5l2 2"/></svg>
+        <button type="button" class="nav-item" data-tab="perkey" role="tab" aria-selected="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="2.5" width="5" height="5" rx="1"/><rect x="10.5" y="2.5" width="5" height="5" rx="1"/><rect x="2.5" y="10.5" width="5" height="5" rx="1"/><rect x="10.5" y="10.5" width="5" height="5" rx="1"/></svg>
           <span data-i18n="tab_perkey">Tuş Bazlı RGB</span>
+          <span class="nav-idx">02</span>
         </button>
-        <button class="nav-pill" data-tab="keymap" role="tab" aria-selected="false">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="4.5" width="15" height="11" rx="2.5"/><path d="M6 8.5h1.5M9.5 8.5h1.5M13 8.5h1M6.5 12h7"/></svg>
+        <button type="button" class="nav-item" data-tab="keymap" role="tab" aria-selected="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M5 7.5h1.5M8.25 7.5h1.5M11.5 7.5h1.5M5.5 11h7"/></svg>
           <span data-i18n="tab_keymap">Tuş Atama</span>
+          <span class="nav-idx">03</span>
         </button>
-        <button class="nav-pill" data-tab="macros" role="tab" aria-selected="false">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5.5h12M4 10h8M4 14.5h10"/><circle cx="15.5" cy="10" r="2"/></svg>
+        <button type="button" class="nav-item" data-tab="macros" role="tab" aria-selected="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h12M3 9h7M3 13h10"/><circle cx="13.5" cy="9" r="1.8"/></svg>
           <span data-i18n="tab_macros">Makrolar</span>
+          <span class="nav-idx">04</span>
         </button>
-        <button class="nav-pill" data-tab="lab" role="tab" aria-selected="false">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2.5 10.5h3.2l2-5.5 3.2 10 2.2-4.5h4.4"/></svg>
+        <button type="button" class="nav-item" data-tab="lab" role="tab" aria-selected="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 9.5h3l1.8-5 2.8 9 2-4h4.4"/></svg>
           <span data-i18n="tab_lab">Test Lab</span>
+          <span class="nav-idx">05</span>
         </button>
-        <button class="nav-pill" data-tab="settings" role="tab" aria-selected="false">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="2.7"/><path d="M10 3v1.8M10 15.2V17M3 10h1.8M15.2 10H17M5.1 5.1l1.2 1.2M13.7 13.7l1.2 1.2M14.9 5.1l-1.2 1.2M6.3 13.7l-1.2 1.2"/></svg>
+        <button type="button" class="nav-item" data-tab="settings" role="tab" aria-selected="false">
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="2.5"/><path d="M9 2.5v1.6M9 13.9v1.6M2.5 9h1.6M13.9 9h1.6M4.4 4.4l1.1 1.1M12.5 12.5l1.1 1.1M13.6 4.4l-1.1 1.1M5.5 12.5l-1.1 1.1"/></svg>
           <span data-i18n="tab_settings">Ayarlar</span>
+          <span class="nav-idx">06</span>
         </button>
       </nav>
 
-      <!-- Device Status & Quick Controls -->
-      <div class="header-right">
-        <button class="cmd-trigger-btn" id="btnCommandPalette" title="Komut Paleti (Ctrl+K)">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
-          <kbd>Ctrl+K</kbd>
-        </button>
+      <!-- Built-in Quick Hardware Modes -->
+      <div class="sidebar-modes">
+        <div class="nav-section-label" data-i18n="quick_modes_label">HIZLI MODLAR</div>
+        <div class="quick-modes-list" id="quickModesStrip"></div>
+      </div>
 
-        <div class="device-pill" id="devicePill">
-          <span class="status-dot offline" id="statusDot"></span>
-          <div class="device-meta">
+      <!-- Bottom Device Telemetry Dock -->
+      <div class="device-dock" id="devicePill">
+        <div class="dock-row">
+          <div class="dock-conn">
+            <span class="status-dot offline" id="statusDot"></span>
             <span class="device-conn" id="statusText">Bağlanıyor…</span>
-            <span class="device-fw" id="fwText">—</span>
           </div>
-          <div class="battery-chip hidden" id="batteryChip" title="Pil Durumu">
-            <div class="battery-icon">
-              <div class="battery-fill" id="batteryFill"></div>
-            </div>
-            <span id="batteryText">--%</span>
-          </div>
+          <button type="button" class="dock-icon-btn" id="btnSync" title="Klavyeden Oku / Yenile">
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.8 9a5.8 5.8 0 1 1-1.5-3.9"/><path d="M14.8 3.2v2.9h-2.9"/></svg>
+          </button>
         </div>
-
-        <button class="icon-btn" id="btnSync" title="Klavyeden Oku / Yenile">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16.5 10a6.5 6.5 0 1 1-1.7-4.4"/><path d="M16.5 3.8v3.1h-3.1"/></svg>
-        </button>
-
-        <div class="segmented-mini" title="Dil / Language">
-          <button class="seg-mini-btn active" id="langTr">TR</button>
-          <button class="seg-mini-btn" id="langEn">EN</button>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Interactive Keyboard Stage -->
-    <section class="keyboard-stage">
-      <div class="stage-toolbar">
-        <div class="stage-info">
-          <span class="stage-badge" id="stageContextBadge">Canlı RGB Önizleme</span>
-          <span class="stage-badge watcher-pill hidden" id="autoSwitchBadge">Oto-Profil</span>
-          <span class="stage-hint" id="stageHint">Efekt seçin veya parlaklığı ayarlayın</span>
-        </div>
-        <div class="stage-actions">
-          <div class="segmented-mini" id="layerSwitchWrap" style="display:none;">
-            <button class="seg-mini-btn active" data-layer="0">Varsayılan</button>
-            <button class="seg-mini-btn" data-layer="1">FN1 Katmanı</button>
+        <div class="device-fw" id="fwText">AULA F87 TK</div>
+        <div class="battery-chip hidden" id="batteryChip" title="Pil Durumu">
+          <div class="battery-icon">
+            <div class="battery-fill" id="batteryFill"></div>
           </div>
-          <div class="segmented-mini" id="labModeSwitchWrap" style="display:none;">
-            <button class="seg-mini-btn active" data-labmode="live" data-i18n="lab_mode_live">Canlı Test</button>
-            <button class="seg-mini-btn" data-labmode="heatmap" data-i18n="lab_mode_heatmap">Isı Haritası</button>
-            <button class="seg-mini-btn" data-labmode="fn" data-i18n="lab_mode_fn">FN1 Rehberi</button>
+          <span class="battery-text" id="batteryText">--%</span>
+        </div>
+        <div class="dock-footer">
+          <div class="seg-control" title="Dil / Language">
+            <button type="button" class="seg-btn active" id="langTr">TR</button>
+            <button type="button" class="seg-btn" id="langEn">EN</button>
           </div>
-          <div class="segmented-mini" title="Tuş Dizilimi">
-            <button class="seg-mini-btn active" id="layoutTr">TR-Q</button>
-            <button class="seg-mini-btn" id="layoutEn">US</button>
+          <div class="seg-control" title="Tuş Dizilimi">
+            <button type="button" class="seg-btn active" id="layoutTr">TR-Q</button>
+            <button type="button" class="seg-btn" id="layoutEn">US</button>
           </div>
         </div>
       </div>
+    </aside>
 
-      <div class="keyboard-chassis-wrap">
-        <div class="keyboard-chassis" id="keyboardChassis">
-          <div class="chassis-indicators">
-            <span class="chassis-brand-mark">AULA · F87 TK</span>
-            <div class="chassis-leds">
-              <span class="led-pip" id="ledCaps" title="Caps Lock"></span>
-              <span class="led-pip" id="ledScroll" title="Scroll Lock"></span>
-              <span class="led-pip active" title="Power"></span>
+    <!-- Main Right Content Area -->
+    <div class="main-column">
+      <!-- Top Interactive Keyboard Deck -->
+      <section class="keyboard-stage">
+        <div class="stage-bar">
+          <div class="stage-left">
+            <span class="stage-tag" id="stageContextBadge">Canlı RGB Önizleme</span>
+            <span class="stage-tag watcher-tag hidden" id="autoSwitchBadge">Oto-Profil</span>
+            <span class="stage-hint" id="stageHint">Efekt seçin veya parlaklığı ayarlayın</span>
+          </div>
+          <div class="stage-right">
+            <div class="seg-control" id="layerSwitchWrap" style="display:none;">
+              <button type="button" class="seg-btn active" data-layer="0">Layer 0</button>
+              <button type="button" class="seg-btn" data-layer="1">FN1</button>
+            </div>
+            <div class="seg-control" id="labModeSwitchWrap" style="display:none;">
+              <button type="button" class="seg-btn active" data-labmode="live" data-i18n="lab_mode_live">Canlı Test</button>
+              <button type="button" class="seg-btn" data-labmode="heatmap" data-i18n="lab_mode_heatmap">Isı Haritası</button>
+              <button type="button" class="seg-btn" data-labmode="fn" data-i18n="lab_mode_fn">FN1 Rehberi</button>
             </div>
           </div>
-          <div class="keyboard-grid" id="keyboardGrid"></div>
         </div>
-      </div>
 
-      <!-- Quick Hardware Mode Profiles Bar -->
-      <div class="quick-modes-bar" aria-label="Hızlı Modlar">
-        <span class="quick-modes-label" data-i18n="quick_modes_label">Hızlı Modlar</span>
-        <div class="quick-modes-strip" id="quickModesStrip"></div>
-      </div>
-    </section>
-
-    <!-- Main Tab Panels -->
-    <main class="workspace">
-      <!-- TAB 1: LIGHTING -->
-      <section class="tab-panel active" id="panel-lighting">
-        <div class="bento-grid lighting-grid">
-          <div class="card effects-card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="effects_title">Işık Efektleri</h2>
-                <p data-i18n="effects_desc">20 donanım efektinden birini seçin</p>
+        <div class="keyboard-chassis-wrap">
+          <div class="keyboard-chassis" id="keyboardChassis">
+            <div class="chassis-top">
+              <span class="chassis-engraving">AULA / F87 TK · ISO-88</span>
+              <div class="chassis-leds">
+                <span class="led-group"><span class="led-pip" id="ledCaps"></span><span class="led-lbl">CAPS</span></span>
+                <span class="led-group"><span class="led-pip" id="ledScroll"></span><span class="led-lbl">SCRL</span></span>
+                <span class="led-group"><span class="led-pip active"></span><span class="led-lbl">PWR</span></span>
               </div>
-              <span class="pill-count" id="activeEffectLabel">—</span>
             </div>
-            <div class="effects-grid" id="effectsGrid"></div>
+            <div class="keyboard-grid" id="keyboardGrid"></div>
           </div>
+        </div>
+      </section>
 
-          <div class="card controls-card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="light_controls_title">Efekt Ayarları</h2>
-                <p data-i18n="light_controls_desc">Parlaklık, hız ve renk paleti</p>
-              </div>
-              <label class="toggle-inline">
-                <input type="checkbox" id="chkAutoApply" checked />
-                <span class="toggle-track"></span>
-                <span class="toggle-label" data-i18n="auto_apply">Anında Uygula</span>
-              </label>
-            </div>
-
-            <div class="control-stack">
-              <div class="control-group" id="grpBrightness">
-                <div class="control-label-row">
-                  <span data-i18n="brightness">Parlaklık</span>
-                  <span class="control-val" id="valBrightness">100%</span>
-                </div>
-                <input type="range" id="sliderBrightness" min="0" max="4" step="1" value="4" />
-                <div class="range-ticks"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-              </div>
-
-              <div class="control-group" id="grpSpeed">
-                <div class="control-label-row">
-                  <span data-i18n="speed">Efekt Hızı</span>
-                  <span class="control-val" id="valSpeed">4</span>
-                </div>
-                <input type="range" id="sliderSpeed" min="0" max="4" step="1" value="4" />
-                <div class="range-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-              </div>
-
-              <div class="control-row-between" id="grpColorful">
+      <!-- Bottom Inspector Workspace -->
+      <main class="workspace">
+        <!-- TAB 1: LIGHTING -->
+        <section class="tab-panel active" id="panel-lighting">
+          <div class="split-grid lighting-grid">
+            <div class="panel">
+              <div class="panel-head">
                 <div>
-                  <div class="row-title" data-i18n="rainbow_mode">Çok Renkli (Gökkuşağı)</div>
-                  <div class="row-sub" data-i18n="rainbow_desc">Kapalıysa seçili sabit rengi kullanır</div>
+                  <h2 data-i18n="effects_title">Işık Efektleri</h2>
+                  <p data-i18n="effects_desc">20 donanım efektinden birini seçin</p>
                 </div>
-                <label class="switch">
-                  <input type="checkbox" id="chkColorful" />
-                  <span class="switch-slider"></span>
+                <span class="status-pill" id="activeEffectLabel">—</span>
+              </div>
+              <div class="effects-grid" id="effectsGrid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="light_controls_title">Efekt Ayarları</h2>
+                  <p data-i18n="light_controls_desc">Parlaklık, hız ve renk paleti</p>
+                </div>
+                <label class="toggle-inline">
+                  <input type="checkbox" id="chkAutoApply" checked />
+                  <span class="toggle-track"></span>
+                  <span data-i18n="auto_apply">Anında Uygula</span>
                 </label>
               </div>
 
-              <div class="control-group" id="grpPalette">
-                <div class="control-label-row">
-                  <span data-i18n="color_palette">Renk Paleti (7 Yuva)</span>
-                  <span class="control-val mono" id="valColorHex">#FF0000</span>
+              <div class="control-stack">
+                <div class="control-group" id="grpBrightness">
+                  <div class="control-label-row">
+                    <label for="sliderBrightness" data-i18n="brightness">Parlaklık</label>
+                    <span class="control-val mono" id="valBrightness">100%</span>
+                  </div>
+                  <input type="range" id="sliderBrightness" min="0" max="4" step="1" value="4" />
+                  <div class="range-ticks"><span>0</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
                 </div>
-                <div class="palette-bar" id="paletteBar"></div>
+
+                <div class="control-group" id="grpSpeed">
+                  <div class="control-label-row">
+                    <label for="sliderSpeed" data-i18n="speed">Efekt Hızı</label>
+                    <span class="control-val mono" id="valSpeed">4</span>
+                  </div>
+                  <input type="range" id="sliderSpeed" min="0" max="4" step="1" value="4" />
+                  <div class="range-ticks"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+                </div>
+
+                <div class="control-row-between" id="grpColorful">
+                  <div>
+                    <div class="row-title" data-i18n="rainbow_mode">Çok Renkli (Gökkuşağı)</div>
+                    <div class="row-sub" data-i18n="rainbow_desc">Kapalıysa seçili sabit rengi kullanır</div>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="chkColorful" />
+                    <span class="switch-slider"></span>
+                  </label>
+                </div>
+
+                <div class="control-group" id="grpPalette">
+                  <div class="control-label-row">
+                    <span data-i18n="color_palette">Renk Paleti (7 Yuva)</span>
+                    <span class="control-val mono" id="valColorHex">#FF0000</span>
+                  </div>
+                  <div class="palette-bar" id="paletteBar"></div>
+                  <div class="color-picker-row">
+                    <input type="color" id="mainColorPicker" value="#ff0000" aria-label="Renk Seçici" />
+                    <div class="quick-swatches" id="quickSwatches"></div>
+                  </div>
+                </div>
+
+                <div class="panel-footer">
+                  <button type="button" class="btn btn-primary full-width" id="btnApplyLighting">
+                    <span data-i18n="apply_to_kb">Klavyeye Uygula</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 2: PER-KEY RGB + 5-SCENE DECK + DESIGN STUDIO -->
+        <section class="tab-panel" id="panel-perkey">
+          <div class="split-grid perkey-grid">
+            <div class="panel full-span">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="scene_deck_title">5 Donanım RGB Sahnesi (Onboard Deck)</h2>
+                  <p data-i18n="scene_deck_desc">Klavye belleğindeki 5 özel aydınlatma yuvası arasında anında geçiş yapın</p>
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnRenameScene" data-i18n="rename_scene">Sahneyi Adlandır</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnActivateScene" data-i18n="activate_scene">Bu Sahneyi Aktifleştir</button>
+                </div>
+              </div>
+              <div class="scene-deck-grid" id="sceneDeckGrid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="perkey_tools_title">Boyama Araçları</h2>
+                  <p data-i18n="perkey_tools_desc">Yukarıdaki klavyede tuşlara tıklayın veya sürükleyin</p>
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnPerKeyUndo" title="Geri Al (Ctrl+Z)" disabled>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.5 6.5H10a3.2 3.2 0 1 1 0 6.4H7"/><path d="M6.5 4L3.8 6.5 6.5 9"/></svg>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnPerKeyRedo" title="Yinele (Ctrl+Y)" disabled>
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11.5 6.5H6a3.2 3.2 0 1 0 0 6.4h3"/><path d="M9.5 4l2.7 2.5L9.5 9"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="tool-buttons">
+                <button type="button" class="tool-btn active" data-tool="brush">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.8 3.2l2 2-7.3 7.3-2.7.7.7-2.7 7.3-7.3z"/></svg>
+                  <span data-i18n="tool_brush">Fırça</span>
+                </button>
+                <button type="button" class="tool-btn" data-tool="eyedropper">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11.5 3.5l3 3-1.8 1.8-1-1-5.2 5.2-2.5.7.7-2.5 5.2-5.2-1-1 1.6-1z"/></svg>
+                  <span data-i18n="tool_picker">Damlalık</span>
+                </button>
+                <button type="button" class="tool-btn" data-tool="eraser">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 14h7M3.5 10.5l5.5-5.5 5 5-3.5 3.5H6.5l-3-3z"/></svg>
+                  <span data-i18n="tool_eraser">Silgi</span>
+                </button>
+                <button type="button" class="tool-btn" id="btnPerKeyMirror" title="Yatay Simetri">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3v12M5.5 6L2.5 9l3 3M12.5 6l3 3-3 3"/></svg>
+                  <span data-i18n="tool_mirror">Simetri</span>
+                </button>
+                <button type="button" class="tool-btn" id="btnPerKeyFillAll">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="12" height="12" rx="1.5"/><path d="M3 9h12"/></svg>
+                  <span data-i18n="tool_fill">Tümünü</span>
+                </button>
+                <button type="button" class="tool-btn danger" id="btnPerKeyClear">
+                  <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 4.5l9 9M13.5 4.5l-9 9"/></svg>
+                  <span data-i18n="tool_clear">Temizle</span>
+                </button>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span data-i18n="brush_color">Fırça Rengi</span>
+                  <span class="control-val mono" id="perkeyHex">#FF5A1F</span>
+                </div>
                 <div class="color-picker-row">
-                  <input type="color" id="mainColorPicker" value="#ff0000" />
-                  <div class="quick-swatches" id="quickSwatches"></div>
+                  <input type="color" id="perkeyColorPicker" value="#ff5a1f" aria-label="Fırça Rengi" />
+                  <div class="quick-swatches" id="perkeySwatches"></div>
                 </div>
               </div>
 
-              <div class="card-footer-actions">
-                <button class="btn btn-primary full-width" id="btnApplyLighting">
-                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                  <span data-i18n="apply_to_kb">Klavyeye Uygula</span>
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span data-i18n="zone_paint_title">Hızlı Bölge Boyama</span>
+                </div>
+                <div class="zone-chips" id="zonePaintChips">
+                  <button type="button" class="zone-chip" data-zone="wasd">WASD</button>
+                  <button type="button" class="zone-chip" data-zone="frow">F1–F12</button>
+                  <button type="button" class="zone-chip" data-zone="nums">1–0</button>
+                  <button type="button" class="zone-chip" data-zone="arrows" data-i18n="zone_arrows">Oklar</button>
+                  <button type="button" class="zone-chip" data-zone="mods" data-i18n="zone_mods">Modlar</button>
+                  <button type="button" class="zone-chip" data-zone="alphas" data-i18n="zone_alphas">Harfler</button>
+                </div>
+              </div>
+
+              <div class="inset-box">
+                <div class="control-label-row">
+                  <span data-i18n="gradient_title">Gradyan Oluşturucu</span>
+                  <span class="control-val mono" id="valGradAngle">0°</span>
+                </div>
+                <div class="gradient-controls-row">
+                  <input type="color" id="gradColorA" value="#ff5a1f" title="Başlangıç Rengi" />
+                  <input type="range" id="sliderGradAngle" min="0" max="360" step="15" value="0" />
+                  <input type="color" id="gradColorB" value="#38bdf8" title="Bitiş Rengi" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnApplyGradient" data-i18n="apply_gradient">Uygula</button>
+                </div>
+              </div>
+
+              <div class="panel-footer">
+                <button type="button" class="btn btn-primary full-width" id="btnApplyPerKey">
+                  <span id="btnApplyPerKeyLabel" data-i18n="apply_perkey">Tuş Renklerini Klavyeye Kaydet</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="presets_title">Hazır Temalar</h2>
+                  <p data-i18n="presets_desc">Tek tıkla estetik tuş düzeni uygula</p>
+                </div>
+              </div>
+              <div class="presets-grid" id="perkeyPresets"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 3: KEYMAP -->
+        <section class="tab-panel" id="panel-keymap">
+          <div class="split-grid keymap-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="selected_key_title">Seçili Tuş</h2>
+                  <p id="selectedKeyDesc" data-i18n="selected_key_hint">Düzenlemek için yukarıdan bir tuşa tıklayın</p>
+                </div>
+                <div class="status-pill mono" id="selectedKeyBadge">—</div>
+              </div>
+
+              <div id="keymapInspectorEmpty" class="empty-state">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" width="28" height="28"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h2M11 9h2M16 9h2M7 14h10"/></svg>
+                <div data-i18n="keymap_pick_prompt">Yeniden atamak istediğiniz tuşu klavyeden seçin</div>
+              </div>
+
+              <div id="keymapInspectorBody" class="hidden">
+                <div class="current-mapping-box">
+                  <div>
+                    <span class="meta-label" data-i18n="current_binding">Mevcut Atama</span>
+                    <div class="current-binding-val" id="currentBindingLabel">—</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnResetSingleKey" data-i18n="reset_key">Varsayılana Dön</button>
+                </div>
+
+                <div class="subtabs" id="bindCategoryTabs">
+                  <button type="button" class="subtab active" data-cat="key" data-i18n="cat_key">Tuş / Kombinasyon</button>
+                  <button type="button" class="subtab" data-cat="multimedia" data-i18n="cat_media">Multimedya</button>
+                  <button type="button" class="subtab" data-cat="mouse" data-i18n="cat_mouse">Fare</button>
+                  <button type="button" class="subtab" data-cat="system" data-i18n="cat_system">Sistem</button>
+                  <button type="button" class="subtab" data-cat="keyboard_hw" data-i18n="cat_kbhw">Klavye</button>
+                  <button type="button" class="subtab" data-cat="macro" data-i18n="cat_macro">Makro</button>
+                </div>
+
+                <div class="bind-pane active" id="bindPane-key">
+                  <div class="capture-box" id="keyCaptureBox" tabindex="0">
+                    <div class="capture-title" data-i18n="press_to_capture">Yakalamak için buraya tıklayın ve bir tuşa basın</div>
+                    <div class="capture-preview mono" id="capturePreview">—</div>
+                  </div>
+                  <div class="mod-row">
+                    <label class="mod-chip"><input type="checkbox" value="1" class="mod-chk"/> Ctrl</label>
+                    <label class="mod-chip"><input type="checkbox" value="2" class="mod-chk"/> Shift</label>
+                    <label class="mod-chip"><input type="checkbox" value="4" class="mod-chk"/> Alt</label>
+                    <label class="mod-chip"><input type="checkbox" value="8" class="mod-chk"/> Win</label>
+                    <select id="selectHidKey" class="select-input"></select>
+                    <button type="button" class="btn btn-secondary" id="btnAssignCombo" data-i18n="assign_btn">Ata</button>
+                  </div>
+                </div>
+
+                <div class="bind-pane" id="bindPane-actions">
+                  <div class="action-grid" id="actionListGrid"></div>
+                </div>
+
+                <div class="bind-pane" id="bindPane-macro">
+                  <div class="macro-assign-form">
+                    <div class="field-row">
+                      <label for="selectBindMacro" data-i18n="select_macro">Makro</label>
+                      <select id="selectBindMacro" class="select-input"></select>
+                    </div>
+                    <div class="field-row">
+                      <label for="selectMacroMode" data-i18n="macro_play_mode">Çalışma Modu</label>
+                      <select id="selectMacroMode" class="select-input">
+                        <option value="1" data-i18n="macro_mode_times">Belirli sayıda tekrarla</option>
+                        <option value="2" data-i18n="macro_mode_hold">Tuş basılıyken tekrarla</option>
+                        <option value="4" data-i18n="macro_mode_toggle">Herhangi bir tuşa basana kadar</option>
+                      </select>
+                    </div>
+                    <div class="field-row" id="macroRepeatRow">
+                      <label for="inputMacroRepeats" data-i18n="repeat_count">Tekrar Sayısı</label>
+                      <input type="number" id="inputMacroRepeats" class="text-input" min="1" max="255" value="1" />
+                    </div>
+                    <button type="button" class="btn btn-secondary" id="btnAssignMacro" data-i18n="assign_macro_btn">Makroyu Tuşa Ata</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="keymap_changes_title">Katman Özeti</h2>
+                  <p data-i18n="keymap_changes_desc">Değişiklikleri tek seferde klavyeye yazın</p>
+                </div>
+              </div>
+              <div class="modified-list" id="modifiedKeysList"></div>
+              <div class="panel-footer">
+                <button type="button" class="btn btn-ghost" id="btnResetLayer" data-i18n="reset_layer">Katmanı Sıfırla</button>
+                <button type="button" class="btn btn-primary" id="btnApplyMatrix">
+                  <span data-i18n="save_keymap">Tuş Haritasını Kaydet</span>
                 </button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- TAB 2: PER-KEY RGB + 5-SCENE DECK + DESIGN STUDIO -->
-      <section class="tab-panel" id="panel-perkey">
-        <div class="bento-grid perkey-grid">
-          <!-- Five-Scene Onboard RGB Deck -->
-          <div class="card full-span">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="scene_deck_title">5 Donanım RGB Sahnesi (Onboard Deck)</h2>
-                <p data-i18n="scene_deck_desc">Klavye belleğindeki 5 özel aydınlatma yuvası arasında anında geçiş yapın</p>
-              </div>
-              <div class="header-mini-actions">
-                <button class="btn btn-ghost btn-sm" id="btnRenameScene" data-i18n="rename_scene">Sahneyi Adlandır</button>
-                <button class="btn btn-secondary btn-sm" id="btnActivateScene" data-i18n="activate_scene">Bu Sahneyi Aktifleştir</button>
-              </div>
-            </div>
-            <div class="scene-deck-grid" id="sceneDeckGrid"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="perkey_tools_title">Boyama Araçları</h2>
-                <p data-i18n="perkey_tools_desc">Yukarıdaki klavyede tuşlara tıklayın veya sürükleyin</p>
-              </div>
-              <div class="header-mini-actions">
-                <button class="btn btn-ghost btn-sm" id="btnPerKeyUndo" title="Geri Al (Ctrl+Z)" disabled>↩</button>
-                <button class="btn btn-ghost btn-sm" id="btnPerKeyRedo" title="Yinele (Ctrl+Y)" disabled>↪</button>
-              </div>
-            </div>
-
-            <div class="tool-buttons">
-              <button class="tool-btn active" data-tool="brush">
-                <span class="tool-icon">🖌</span>
-                <span data-i18n="tool_brush">Fırça</span>
-              </button>
-              <button class="tool-btn" data-tool="eyedropper">
-                <span class="tool-icon">💧</span>
-                <span data-i18n="tool_picker">Damlalık</span>
-              </button>
-              <button class="tool-btn" data-tool="eraser">
-                <span class="tool-icon">⌫</span>
-                <span data-i18n="tool_eraser">Silgi</span>
-              </button>
-              <button class="tool-btn" id="btnPerKeyMirror" title="Yatay Simetri">
-                <span class="tool-icon">⇄</span>
-                <span data-i18n="tool_mirror">Simetri</span>
-              </button>
-              <button class="tool-btn" id="btnPerKeyFillAll">
-                <span class="tool-icon">🎨</span>
-                <span data-i18n="tool_fill">Tümünü Boya</span>
-              </button>
-              <button class="tool-btn danger" id="btnPerKeyClear">
-                <span class="tool-icon">✕</span>
-                <span data-i18n="tool_clear">Temizle</span>
-              </button>
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <span data-i18n="brush_color">Fırça Rengi</span>
-                <span class="control-val mono" id="perkeyHex">#22D3EE</span>
-              </div>
-              <div class="color-picker-row">
-                <input type="color" id="perkeyColorPicker" value="#22d3ee" />
-                <div class="quick-swatches" id="perkeySwatches"></div>
-              </div>
-            </div>
-
-            <!-- 1-Click Zone Painter -->
-            <div class="control-group">
-              <div class="control-label-row">
-                <span data-i18n="zone_paint_title">Hızlı Bölge Boyama</span>
-              </div>
-              <div class="zone-chips" id="zonePaintChips">
-                <button type="button" class="zone-chip" data-zone="wasd">WASD</button>
-                <button type="button" class="zone-chip" data-zone="frow">F1–F12</button>
-                <button type="button" class="zone-chip" data-zone="nums">1–0</button>
-                <button type="button" class="zone-chip" data-zone="arrows" data-i18n="zone_arrows">Oklar</button>
-                <button type="button" class="zone-chip" data-zone="mods" data-i18n="zone_mods">Modlar</button>
-                <button type="button" class="zone-chip" data-zone="alphas" data-i18n="zone_alphas">Harfler</button>
-              </div>
-            </div>
-
-            <!-- 2-Color Spatial Gradient Studio -->
-            <div class="gradient-studio-box">
-              <div class="control-label-row">
-                <span data-i18n="gradient_title">Gradyan Oluşturucu</span>
-                <span class="control-val mono" id="valGradAngle">0°</span>
-              </div>
-              <div class="gradient-controls-row">
-                <input type="color" id="gradColorA" value="#6366f1" title="Başlangıç Rengi" />
-                <input type="range" id="sliderGradAngle" min="0" max="360" step="15" value="0" />
-                <input type="color" id="gradColorB" value="#22d3ee" title="Bitiş Rengi" />
-                <button type="button" class="btn btn-secondary btn-sm" id="btnApplyGradient" data-i18n="apply_gradient">Uygula</button>
-              </div>
-            </div>
-
-            <div class="card-footer-actions">
-              <button class="btn btn-primary full-width" id="btnApplyPerKey">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                <span id="btnApplyPerKeyLabel" data-i18n="apply_perkey">Tuş Renklerini Klavyeye Kaydet</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="presets_title">Hazır Temalar</h2>
-                <p data-i18n="presets_desc">Tek tıkla estetik tuş düzeni uygula</p>
-              </div>
-            </div>
-            <div class="presets-grid" id="perkeyPresets"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: KEYMAP -->
-      <section class="tab-panel" id="panel-keymap">
-        <div class="bento-grid keymap-grid">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="selected_key_title">Seçili Tuş</h2>
-                <p id="selectedKeyDesc" data-i18n="selected_key_hint">Düzenlemek için yukarıdan bir tuşa tıklayın</p>
-              </div>
-              <div class="selected-key-pill" id="selectedKeyBadge">—</div>
-            </div>
-
-            <div id="keymapInspectorEmpty" class="empty-state">
-              <div class="empty-icon">⌨</div>
-              <div data-i18n="keymap_pick_prompt">Yeniden atamak istediğiniz tuşu klavyeden seçin</div>
-            </div>
-
-            <div id="keymapInspectorBody" class="hidden">
-              <div class="current-mapping-box">
+        <!-- TAB 4: MACROS -->
+        <section class="tab-panel" id="panel-macros">
+          <div class="split-grid macros-grid">
+            <div class="panel">
+              <div class="panel-head">
                 <div>
-                  <span class="meta-label" data-i18n="current_binding">Mevcut Atama</span>
-                  <div class="current-binding-val" id="currentBindingLabel">—</div>
+                  <h2 data-i18n="macro_list_title">Makro Kütüphanesi</h2>
+                  <p data-i18n="macro_list_desc">Kaydedilen makroları yönetin</p>
                 </div>
-                <button class="btn btn-ghost btn-sm" id="btnResetSingleKey" data-i18n="reset_key">Varsayılana Dön</button>
-              </div>
-
-              <div class="subtabs" id="bindCategoryTabs">
-                <button class="subtab active" data-cat="key" data-i18n="cat_key">Tuş / Kombinasyon</button>
-                <button class="subtab" data-cat="multimedia" data-i18n="cat_media">Multimedya</button>
-                <button class="subtab" data-cat="mouse" data-i18n="cat_mouse">Fare</button>
-                <button class="subtab" data-cat="system" data-i18n="cat_system">Sistem</button>
-                <button class="subtab" data-cat="keyboard_hw" data-i18n="cat_kbhw">Klavye</button>
-                <button class="subtab" data-cat="macro" data-i18n="cat_macro">Makro</button>
-              </div>
-
-              <!-- Single Key / Combo -->
-              <div class="bind-pane active" id="bindPane-key">
-                <div class="capture-box" id="keyCaptureBox" tabindex="0">
-                  <div class="capture-title" data-i18n="press_to_capture">Yakalamak için buraya tıklayın ve bir tuşa basın</div>
-                  <div class="capture-preview" id="capturePreview">—</div>
-                </div>
-                <div class="mod-row">
-                  <label class="mod-chip"><input type="checkbox" value="1" class="mod-chk"/> Ctrl</label>
-                  <label class="mod-chip"><input type="checkbox" value="2" class="mod-chk"/> Shift</label>
-                  <label class="mod-chip"><input type="checkbox" value="4" class="mod-chk"/> Alt</label>
-                  <label class="mod-chip"><input type="checkbox" value="8" class="mod-chk"/> Win</label>
-                  <select id="selectHidKey" class="select-input"></select>
-                  <button class="btn btn-secondary" id="btnAssignCombo" data-i18n="assign_btn">Ata</button>
+                <div class="header-actions">
+                  <span class="status-pill mono" id="macroByteMeter">0 / 8192 B</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnNewMacro">+ <span data-i18n="new_macro">Yeni</span></button>
                 </div>
               </div>
-
-              <!-- Action lists (Multimedia / Mouse / System / Keyboard HW) -->
-              <div class="bind-pane" id="bindPane-actions">
-                <div class="action-grid" id="actionListGrid"></div>
-              </div>
-
-              <!-- Macro assign -->
-              <div class="bind-pane" id="bindPane-macro">
-                <div class="macro-assign-form">
-                  <div class="field-row">
-                    <label data-i18n="select_macro">Makro</label>
-                    <select id="selectBindMacro" class="select-input"></select>
-                  </div>
-                  <div class="field-row">
-                    <label data-i18n="macro_play_mode">Çalışma Modu</label>
-                    <select id="selectMacroMode" class="select-input">
-                      <option value="1" data-i18n="macro_mode_times">Belirli sayıda tekrarla</option>
-                      <option value="2" data-i18n="macro_mode_hold">Tuş basılıyken tekrarla</option>
-                      <option value="4" data-i18n="macro_mode_toggle">Herhangi bir tuşa basana kadar</option>
-                    </select>
-                  </div>
-                  <div class="field-row" id="macroRepeatRow">
-                    <label data-i18n="repeat_count">Tekrar Sayısı</label>
-                    <input type="number" id="inputMacroRepeats" class="text-input" min="1" max="255" value="1" />
-                  </div>
-                  <button class="btn btn-secondary" id="btnAssignMacro" data-i18n="assign_macro_btn">Makroyu Tuşa Ata</button>
-                </div>
+              <div class="list-stack" id="macroList"></div>
+              <div class="panel-footer">
+                <button type="button" class="btn btn-primary full-width" id="btnUploadMacros">
+                  <span data-i18n="upload_macros">Tüm Makroları Klavyeye Yaz</span>
+                </button>
               </div>
             </div>
-          </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="keymap_changes_title">Katman Özeti</h2>
-                <p data-i18n="keymap_changes_desc">Değişiklikleri tek seferde klavyeye yazın</p>
-              </div>
-            </div>
-            <div class="modified-list" id="modifiedKeysList"></div>
-            <div class="card-footer-actions" style="margin-top:auto;">
-              <button class="btn btn-ghost" id="btnResetLayer" data-i18n="reset_layer">Katmanı Sıfırla</button>
-              <button class="btn btn-primary" id="btnApplyMatrix">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 10.5l3.5 3.5 7.5-8"/></svg>
-                <span data-i18n="save_keymap">Tuş Haritasını Kaydet</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 4: MACROS -->
-      <section class="tab-panel" id="panel-macros">
-        <div class="bento-grid macros-grid">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="macro_list_title">Makro Kütüphanesi</h2>
-                <p data-i18n="macro_list_desc">Kaydedilen makroları yönetin</p>
-              </div>
-              <div class="header-mini-actions">
-                <span class="pill-count mono" id="macroByteMeter">0 / 8192 B</span>
-                <button class="btn btn-secondary btn-sm" id="btnNewMacro">+ <span data-i18n="new_macro">Yeni</span></button>
-              </div>
-            </div>
-            <div class="list-stack" id="macroList"></div>
-            <div class="card-footer-actions" style="margin-top:auto;">
-              <button class="btn btn-primary full-width" id="btnUploadMacros">
-                <span data-i18n="upload_macros">Tüm Makroları Klavyeye Yaz</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="macro-title-edit">
+            <div class="panel">
+              <div class="panel-head">
                 <input type="text" id="macroNameInput" class="title-input" placeholder="Makro adı…" maxlength="28" />
+                <div class="header-actions">
+                  <button type="button" class="btn btn-record btn-sm" id="btnRecordMacro">
+                    <span class="rec-dot"></span>
+                    <span id="recordBtnLabel" data-i18n="start_record">Kayda Başla</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnSaveMacro" data-i18n="save">Kaydet</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="btnDeleteMacro" data-i18n="delete">Sil</button>
+                </div>
               </div>
-              <div class="macro-record-bar">
-                <button class="btn btn-record" id="btnRecordMacro">
-                  <span class="rec-dot"></span>
-                  <span id="recordBtnLabel" data-i18n="start_record">Kayda Başla</span>
+
+              <div class="macro-toolbar">
+                <select id="selectMacroAddKey" class="select-input"></select>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddMacroKey">+ <span data-i18n="add_key_step">Tuş Ekle</span></button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddMacroMouseL">+ <span data-i18n="add_mouse_l">Sol Tık</span></button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnAddMacroMouseR">+ <span data-i18n="add_mouse_r">Sağ Tık</span></button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnTextToMacro" data-i18n="text_to_macro">Metinden Oluştur</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnNormalizeDelays" data-i18n="normalize_delays">20ms Yap</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnHumanizeDelays" data-i18n="humanize_delays">Doğallaştır (±20%)</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearMacroSteps" data-i18n="clear_steps">Temizle</button>
+              </div>
+
+              <div class="macro-steps" id="macroStepsList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 5: KEYBOARD TEST LAB -->
+        <section class="tab-panel" id="panel-lab">
+          <div class="split-grid lab-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="lab_stats_title">Klavye Sağlık & NKRO Testi</h2>
+                  <p data-i18n="lab_stats_desc">Klavyenizde tuşlara basın; basış, rollover ve çift basma (chatter) canlı ölçülür</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnResetLab" data-i18n="reset_lab">Testi Sıfırla</button>
+              </div>
+
+              <div class="lab-kpi-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label" data-i18n="kpi_total">Toplam Basış</span>
+                  <span class="kpi-val mono" id="labTotalPresses">0</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label" data-i18n="kpi_nkro">Maks. Eşzamanlı (NKRO)</span>
+                  <span class="kpi-val mono accent" id="labMaxNkro">0</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label" data-i18n="kpi_tested">Test Edilen Tuş</span>
+                  <span class="kpi-val mono" id="labUniqueKeys">0 / 88</span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label" data-i18n="kpi_chatter">Chatter Şüphesi (&lt;45ms)</span>
+                  <span class="kpi-val mono" id="labChatterCount">0</span>
+                </div>
+              </div>
+
+              <div class="chatter-alert-box" id="labChatterList">
+                <span class="muted-note" data-i18n="no_chatter">Henüz çift basma (switch chatter) tespit edilmedi.</span>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="lab_stream_title">Canlı Tuş Olay Akışı</h2>
+                  <p data-i18n="lab_stream_desc">Basılı kalma süresi ve ardışık tuş aralığı (ms)</p>
+                </div>
+              </div>
+              <div class="log-console lab-stream" id="labEventStream"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 6: SETTINGS, SMART APP PROFILES & PROFILES -->
+        <section class="tab-panel" id="panel-settings">
+          <div class="split-grid settings-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="hw_settings_title">Donanım Ayarları</h2>
+                  <p data-i18n="hw_settings_desc">Tepki süresi ve kablosuz güç yönetimi</p>
+                </div>
+              </div>
+
+              <div class="control-stack">
+                <div class="field-row">
+                  <div>
+                    <div class="row-title" data-i18n="debounce_title">Tuş Tepki Süresi (Debounce)</div>
+                    <div class="row-sub" data-i18n="debounce_desc">Düşük aşama daha hızlı oyun tepkisi verir</div>
+                  </div>
+                  <select id="selectDebounce" class="select-input"></select>
+                </div>
+
+                <div class="field-row">
+                  <div>
+                    <div class="row-title" data-i18n="sleep_title">Kablosuz Uyku Süresi</div>
+                    <div class="row-sub" data-i18n="sleep_desc">Boşta kalınca 2.4G uyku moduna geçiş süresi</div>
+                  </div>
+                  <select id="selectSleep" class="select-input"></select>
+                </div>
+
+                <div class="panel-footer">
+                  <button type="button" class="btn btn-primary" id="btnApplySettings" data-i18n="save_settings">Ayarları Klavyeye Kaydet</button>
+                  <button type="button" class="btn btn-danger-ghost" id="btnFactoryReset" data-i18n="factory_reset">Fabrika Ayarlarına Sıfırla</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="profiles_title">Yerel Profiller</h2>
+                  <p data-i18n="profiles_desc">Aydınlatma, tuş atamaları, makrolar ve ayarları saklayın</p>
+                </div>
+                <div class="header-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnSaveCurrentProfile">+ <span data-i18n="save_profile">Kaydet</span></button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btnImportProfile" data-i18n="import">İçe Aktar</button>
+                  <input type="file" id="importProfileFile" accept=".json" class="hidden" />
+                </div>
+              </div>
+              <div class="list-stack" id="profileList"></div>
+            </div>
+
+            <div class="panel full-span">
+              <div class="panel-head">
+                <div>
+                  <h2 data-i18n="watcher_title">Akıllı Uygulama Profilleri (Otomatik Geçiş)</h2>
+                  <p data-i18n="watcher_desc">Ön plandaki oyun veya uygulamaya göre klavye profilini otomatik değiştirin</p>
+                </div>
+                <div class="header-actions">
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="chkWatcherEnabled" />
+                    <span class="toggle-track"></span>
+                    <span data-i18n="watcher_enable">Otomatik Geçiş</span>
+                  </label>
+                  <label class="toggle-inline">
+                    <input type="checkbox" id="chkWatcherLocked" />
+                    <span class="toggle-track"></span>
+                    <span data-i18n="watcher_lock">Kilitle</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="watcher-status-bar">
+                <div class="watcher-live-info">
+                  <span class="meta-label" data-i18n="watcher_fg">Ön Plan:</span>
+                  <span class="mono" id="watcherCurrentExe">—</span>
+                  <span class="status-pill hidden" id="watcherActiveRulePill">—</span>
+                </div>
+                <div class="watcher-default-wrap">
+                  <label class="meta-label" for="selectWatcherDefault" data-i18n="watcher_default">Varsayılan Profil:</label>
+                  <select id="selectWatcherDefault" class="select-input"></select>
+                </div>
+              </div>
+
+              <div class="watcher-add-row">
+                <select id="selectRunningApp" class="select-input"></select>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshApps" title="Çalışan Uygulamaları Yenile">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" width="14" height="14"><path d="M13.5 8a5.5 5.5 0 1 1-1.4-3.7"/><path d="M13.5 2.5v2.7h-2.7"/></svg>
                 </button>
-                <button class="btn btn-ghost btn-sm" id="btnSaveMacro" data-i18n="save">Kaydet</button>
-                <button class="btn btn-danger-ghost btn-sm" id="btnDeleteMacro" data-i18n="delete">Sil</button>
+                <input type="text" id="inputRuleExe" class="text-input" placeholder="Code.exe / cs2.exe…" />
+                <select id="selectRuleProfile" class="select-input"></select>
+                <label class="mod-chip"><input type="checkbox" id="chkRuleLightingOnly" checked /> <span data-i18n="rule_fast_light">Hızlı Işık</span></label>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnAddAppRule">+ <span data-i18n="add_rule">Kural Ekle</span></button>
               </div>
+
+              <div class="list-stack" id="appRuleList"></div>
             </div>
 
-            <div class="macro-toolbar">
-              <select id="selectMacroAddKey" class="select-input" style="min-width:105px;"></select>
-              <button class="btn btn-ghost btn-sm" id="btnAddMacroKey">+ <span data-i18n="add_key_step">Tuş Ekle</span></button>
-              <button class="btn btn-ghost btn-sm" id="btnAddMacroMouseL">+ <span data-i18n="add_mouse_l">Sol Tık</span></button>
-              <button class="btn btn-ghost btn-sm" id="btnAddMacroMouseR">+ <span data-i18n="add_mouse_r">Sağ Tık</span></button>
-              <button class="btn btn-secondary btn-sm" id="btnTextToMacro" data-i18n="text_to_macro">Metinden Oluştur</button>
-              <button class="btn btn-ghost btn-sm" id="btnNormalizeDelays" data-i18n="normalize_delays">20ms Yap</button>
-              <button class="btn btn-ghost btn-sm" id="btnHumanizeDelays" data-i18n="humanize_delays">Doğallaştır (±20%)</button>
-              <button class="btn btn-ghost btn-sm" id="btnClearMacroSteps" data-i18n="clear_steps">Temizle</button>
-            </div>
-
-            <div class="macro-steps" id="macroStepsList"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 5: KEYBOARD TEST LAB -->
-      <section class="tab-panel" id="panel-lab">
-        <div class="bento-grid lab-grid">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="lab_stats_title">Klavye Sağlık & NKRO Testi</h2>
-                <p data-i18n="lab_stats_desc">Klavyenizde tuşlara basın; basış, rollover ve çift basma (chatter) canlı ölçülür</p>
-              </div>
-              <button class="btn btn-ghost btn-sm" id="btnResetLab" data-i18n="reset_lab">Testi Sıfırla</button>
-            </div>
-
-            <div class="lab-kpi-grid">
-              <div class="kpi-box">
-                <span class="kpi-label" data-i18n="kpi_total">Toplam Basış</span>
-                <span class="kpi-val mono" id="labTotalPresses">0</span>
-              </div>
-              <div class="kpi-box">
-                <span class="kpi-label" data-i18n="kpi_nkro">Maks. Eşzamanlı (NKRO)</span>
-                <span class="kpi-val mono accent" id="labMaxNkro">0</span>
-              </div>
-              <div class="kpi-box">
-                <span class="kpi-label" data-i18n="kpi_tested">Test Edilen Tuş</span>
-                <span class="kpi-val mono" id="labUniqueKeys">0 / 88</span>
-              </div>
-              <div class="kpi-box">
-                <span class="kpi-label" data-i18n="kpi_chatter">Chatter Şüphesi (&lt;45ms)</span>
-                <span class="kpi-val mono" id="labChatterCount">0</span>
-              </div>
-            </div>
-
-            <div class="chatter-alert-box" id="labChatterList">
-              <span class="muted-note" data-i18n="no_chatter">Henüz çift basma (switch chatter) tespit edilmedi.</span>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="lab_stream_title">Canlı Tuş Olay Akışı</h2>
-                <p data-i18n="lab_stream_desc">Basılı kalma süresi ve ardışık tuş aralığı (ms)</p>
-              </div>
-            </div>
-            <div class="log-console lab-stream" id="labEventStream"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 6: SETTINGS, SMART APP PROFILES & PROFILES -->
-      <section class="tab-panel" id="panel-settings">
-        <div class="bento-grid settings-grid">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="hw_settings_title">Donanım Ayarları</h2>
-                <p data-i18n="hw_settings_desc">Tepki süresi ve kablosuz güç yönetimi</p>
-              </div>
-            </div>
-
-            <div class="control-stack">
-              <div class="field-row">
+            <div class="panel full-span">
+              <div class="panel-head">
                 <div>
-                  <div class="row-title" data-i18n="debounce_title">Tuş Tepki Süresi (Debounce)</div>
-                  <div class="row-sub" data-i18n="debounce_desc">Düşük aşama daha hızlı oyun tepkisi verir</div>
+                  <h2 data-i18n="diag_title">HID Bağlantı Günlüğü</h2>
+                  <p data-i18n="diag_desc">AULA F87 TK (3554:FA09 Kablosuz / 258A:010C Kablolu) gerçek zamanlı iletişim</p>
                 </div>
-                <select id="selectDebounce" class="select-input"></select>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshLogs" data-i18n="refresh">Yenile</button>
               </div>
-
-              <div class="field-row">
-                <div>
-                  <div class="row-title" data-i18n="sleep_title">Kablosuz Uyku Süresi</div>
-                  <div class="row-sub" data-i18n="sleep_desc">Boşta kalınca 2.4G uyku moduna geçiş süresi</div>
-                </div>
-                <select id="selectSleep" class="select-input"></select>
-              </div>
-
-              <div class="card-footer-actions">
-                <button class="btn btn-primary" id="btnApplySettings" data-i18n="save_settings">Ayarları Klavyeye Kaydet</button>
-                <button class="btn btn-danger-ghost" id="btnFactoryReset" data-i18n="factory_reset">Fabrika Ayarlarına Sıfırla</button>
-              </div>
+              <div class="log-console" id="logConsole"></div>
             </div>
           </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="profiles_title">Yerel Profiller</h2>
-                <p data-i18n="profiles_desc">Aydınlatma, tuş atamaları, makrolar ve ayarları saklayın</p>
-              </div>
-              <div class="header-mini-actions">
-                <button class="btn btn-secondary btn-sm" id="btnSaveCurrentProfile">+ <span data-i18n="save_profile">Mevcut Durumu Kaydet</span></button>
-                <button class="btn btn-ghost btn-sm" id="btnImportProfile" data-i18n="import">İçe Aktar</button>
-                <input type="file" id="importProfileFile" accept=".json" class="hidden" />
-              </div>
-            </div>
-            <div class="list-stack" id="profileList"></div>
-          </div>
-
-          <!-- Smart App Auto-Profile Switcher -->
-          <div class="card full-span">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="watcher_title">Akıllı Uygulama Profilleri (Otomatik Geçiş)</h2>
-                <p data-i18n="watcher_desc">Ön plandaki oyun veya uygulamaya göre klavye profilini otomatik değiştirin</p>
-              </div>
-              <div class="header-mini-actions">
-                <label class="toggle-inline">
-                  <input type="checkbox" id="chkWatcherEnabled" />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-label" data-i18n="watcher_enable">Otomatik Geçiş</span>
-                </label>
-                <label class="toggle-inline">
-                  <input type="checkbox" id="chkWatcherLocked" />
-                  <span class="toggle-track"></span>
-                  <span class="toggle-label" data-i18n="watcher_lock">Kilitle</span>
-                </label>
-              </div>
-            </div>
-
-            <div class="watcher-status-bar">
-              <div class="watcher-live-info">
-                <span class="meta-label" data-i18n="watcher_fg">Ön Plan Uygulaması:</span>
-                <span class="mono" id="watcherCurrentExe">—</span>
-                <span class="pill-count hidden" id="watcherActiveRulePill">—</span>
-              </div>
-              <div class="watcher-default-wrap">
-                <label class="meta-label" for="selectWatcherDefault" data-i18n="watcher_default">Varsayılan Profil:</label>
-                <select id="selectWatcherDefault" class="select-input"></select>
-              </div>
-            </div>
-
-            <div class="watcher-add-row">
-              <select id="selectRunningApp" class="select-input"></select>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnRefreshApps" title="Çalışan Uygulamaları Yenile">↻</button>
-              <input type="text" id="inputRuleExe" class="text-input" placeholder="Code.exe / cs2.exe…" />
-              <select id="selectRuleProfile" class="select-input"></select>
-              <label class="mod-chip"><input type="checkbox" id="chkRuleLightingOnly" checked /> <span data-i18n="rule_fast_light">Hızlı Işık</span></label>
-              <button type="button" class="btn btn-secondary btn-sm" id="btnAddAppRule">+ <span data-i18n="add_rule">Kural Ekle</span></button>
-            </div>
-
-            <div class="list-stack" id="appRuleList"></div>
-          </div>
-
-          <div class="card full-span">
-            <div class="card-header">
-              <div>
-                <h2 data-i18n="diag_title">HID Bağlantı Günlüğü</h2>
-                <p data-i18n="diag_desc">AULA F87 TK (3554:FA09 Kablosuz / 258A:010C Kablolu) gerçek zamanlı iletişim</p>
-              </div>
-              <button class="btn btn-ghost btn-sm" id="btnRefreshLogs" data-i18n="refresh">Yenile</button>
-            </div>
-            <div class="log-console" id="logConsole"></div>
-          </div>
-        </div>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </div>
 
   <!-- Toast Container -->
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <!-- Confirm Modal -->
-  <dialog class="studio-dialog" id="confirmDialog">
+  <dialog class="studio-dialog" id="confirmDialog" closedby="any" aria-labelledby="confirmTitle">
     <h3 id="confirmTitle">Onay</h3>
     <p id="confirmMessage"></p>
     <div class="dialog-actions">
-      <button class="btn btn-ghost" id="confirmCancel">İptal</button>
-      <button class="btn btn-danger" id="confirmOk">Onayla</button>
+      <button type="button" class="btn btn-ghost" id="confirmCancel">İptal</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Onayla</button>
     </div>
   </dialog>
 
   <!-- Input Modal -->
-  <dialog class="studio-dialog" id="promptDialog">
+  <dialog class="studio-dialog" id="promptDialog" closedby="any" aria-labelledby="promptTitle">
     <h3 id="promptTitle">Profil Adı</h3>
     <input type="text" id="promptInput" class="text-input full-width" maxlength="80" />
     <div class="dialog-actions">
-      <button class="btn btn-ghost" id="promptCancel">İptal</button>
-      <button class="btn btn-primary" id="promptOk">Kaydet</button>
+      <button type="button" class="btn btn-ghost" id="promptCancel">İptal</button>
+      <button type="button" class="btn btn-primary" id="promptOk">Kaydet</button>
     </div>
   </dialog>
 
   <!-- Command Palette Modal (Ctrl+K) -->
-  <dialog class="studio-dialog cmd-dialog" id="commandPaletteDialog">
+  <dialog class="studio-dialog cmd-dialog" id="commandPaletteDialog" closedby="any" aria-label="Komut Paleti">
     <div class="cmd-input-wrap">
-      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="5.5"/><path d="M13.5 13.5L17 17"/></svg>
+      <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5"/><path d="M12 12l4 4"/></svg>
       <input type="text" id="cmdSearchInput" class="cmd-search-input" placeholder="Komut, efekt, sahne veya profil ara… (Esc ile kapat)" autocomplete="off" />
     </div>
     <div class="cmd-results" id="cmdResultsList"></div>

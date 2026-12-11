@@ -2,7 +2,8 @@
 
 const I18N = {
   tr: {
-    subtitle: "Mekanik Klavye Kontrol Merkezi",
+    subtitle: "Donanım Kontrolü",
+    nav_controls: "KONTROL",
     tab_lighting: "Aydınlatma",
     tab_perkey: "Tuş Bazlı RGB",
     tab_keymap: "Tuş Atama",
@@ -141,7 +142,8 @@ const I18N = {
     quick_modes_label: "Hızlı Modlar",
   },
   en: {
-    subtitle: "Mechanical Keyboard Control Center",
+    subtitle: "Hardware Control",
+    nav_controls: "CONTROLS",
     tab_lighting: "Lighting",
     tab_perkey: "Per-Key RGB",
     tab_keymap: "Keymap",
@@ -380,7 +382,7 @@ const state = {
   perKeyRedo: [],
   paintTool: "brush",
   mirrorPaint: false,
-  brushColor: [34, 211, 238],
+  brushColor: [255, 90, 31],
   isPainting: false,
   // Keymap
   activeLayer: 0,
@@ -518,6 +520,63 @@ async function api(url, opts = {}) {
   return data;
 }
 
+function syncSlider(el) {
+  if (!el) return;
+  el.style.setProperty("--attr-min", el.min || "0");
+  el.style.setProperty("--attr-max", el.max || "100");
+  el.style.setProperty("--control-value", el.value);
+}
+
+function attachLightDismissFallback(dialog) {
+  if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const isContent =
+      rect.top <= event.clientY &&
+      event.clientY <= rect.top + rect.height &&
+      rect.left <= event.clientX &&
+      event.clientX <= rect.left + rect.width;
+    if (!isContent) dialog.close();
+  });
+}
+
+function createModeSvg(modeId) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 16 16");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "1.5");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+
+  const add = (tag, attrs) => {
+    const el = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    svg.appendChild(el);
+  };
+
+  if (modeId === "builtin-gaming") {
+    // Precision crosshair
+    add("circle", { cx: "8", cy: "8", r: "4.5" });
+    add("path", { d: "M8 1.5v2.5M8 12v2.5M1.5 8h2.5M12 8h2.5" });
+  } else if (modeId === "builtin-coding") {
+    // Code brackets </>
+    add("path", { d: "M5.5 4.5L2 8l3.5 3.5M10.5 4.5L14 8l-3.5 3.5M9 3.5L7 12.5" });
+  } else if (modeId === "builtin-night") {
+    // Crescent moon
+    add("path", { d: "M12.5 10.2A5 5 0 0 1 5.8 3.5a5 5 0 1 0 6.7 6.7z" });
+  } else if (modeId === "builtin-eco") {
+    // Power / battery bolt
+    add("path", { d: "M9 1.5L3.5 9h4l-.5 5.5L12.5 7h-4L9 1.5z" });
+  } else {
+    // Studio spectrum bars
+    add("path", { d: "M3 12V6M6.3 12V3.5M9.7 12V5M13 12V7.5" });
+  }
+  return svg;
+}
+
 function guardSynced() {
   if (!state.hasSynced || !state.status.online) {
     toast(t("sync_required"), "err");
@@ -619,7 +678,7 @@ function switchTab(tab) {
     stopMacroRecording();
   }
   state.activeTab = tab;
-  $$(".nav-pill").forEach((b) => {
+  $$(".nav-item").forEach((b) => {
     const isAct = b.dataset.tab === tab;
     b.classList.toggle("active", isAct);
     b.setAttribute("aria-selected", String(isAct));
@@ -675,8 +734,8 @@ function updateStageHeader() {
 // ------------------------------------------------------------------
 // Interactive 88-Key Visual Keyboard Builder
 // ------------------------------------------------------------------
-const UNIT = 48; // px per 1u
-const GAP = 5;
+const UNIT = 43; // px per 1u (fits cleanly inside workbench viewport)
+const GAP = 4;
 
 function buildKeyboard() {
   const grid = $("#keyboardGrid");
@@ -1086,23 +1145,23 @@ function renderStatus() {
       batChip.classList.remove("hidden");
       const fill = $("#batteryFill");
       if (st.charging) {
-        $("#batteryText").textContent = state.lang === "tr" ? "⚡ Şarj" : "⚡ Charging";
+        $("#batteryText").textContent = state.lang === "tr" ? "Şarj" : "Charging";
         fill.classList.add("charging");
         fill.style.width = "100%";
         batChip.title = state.lang === "tr"
           ? `USB şarjı aktif (son ölçüm: %${st.battery} — klavye donanımı şarj sırasında canlı % güncellemez, tam dolunca %100 gösterir)`
           : `USB charging active (last reading: ${st.battery}% — keyboard firmware freezes live % while charging and reports 100% when full)`;
       } else if (st.charge_full) {
-        $("#batteryText").textContent = state.lang === "tr" ? "100% ✓" : "100% ✓";
+        $("#batteryText").textContent = "100%";
         fill.classList.remove("charging");
         fill.style.width = "100%";
-        fill.style.background = "var(--success)";
+        fill.style.background = "var(--ok)";
         batChip.title = state.lang === "tr" ? "Pil tam dolu (%100)" : "Battery fully charged (100%)";
       } else {
         $("#batteryText").textContent = `${st.battery}%`;
         fill.classList.remove("charging");
         fill.style.width = `${st.battery}%`;
-        fill.style.background = st.battery <= 20 ? "var(--danger)" : st.battery <= 45 ? "var(--warn)" : "var(--success)";
+        fill.style.background = st.battery <= 20 ? "var(--danger)" : st.battery <= 45 ? "var(--warn)" : "var(--ok)";
         batChip.title = state.lang === "tr" ? `Pil seviyesi: %${st.battery}` : `Battery level: ${st.battery}%`;
       }
     } else {
@@ -1245,17 +1304,8 @@ function renderEffectsGrid() {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = `effect-card ${m.hw === activeHw ? "active" : ""}`;
-    const dotBg = m.hw === 0
-      ? "#374151"
-      : m.hw === 21
-      ? "linear-gradient(135deg,#22d3ee,#f472b6)"
-      : m.rainbow_only || m.has_rainbow || !m.has_color
-      ? `hsl(${(m.idx * 23) % 360}, 88%, 58%)`
-      : "#6366f1";
 
-    const dot = createEl("span", "effect-dot");
-    dot.style.background = dotBg;
-    btn.appendChild(dot);
+    btn.appendChild(createEl("span", "effect-dot"));
     btn.appendChild(createEl("span", "effect-name", m[state.lang]));
 
     btn.addEventListener("click", () => {
@@ -1291,10 +1341,12 @@ function renderLightingPanel() {
 
   const briVal = md.brightness ?? 4;
   $("#sliderBrightness").value = String(briVal);
+  syncSlider($("#sliderBrightness"));
   $("#valBrightness").textContent = `${Math.round((briVal / 4) * 100)}%`;
 
   const spdVal = md.speed ?? 3;
   $("#sliderSpeed").value = String(spdVal);
+  syncSlider($("#sliderSpeed"));
   $("#valSpeed").textContent = String(spdVal + 1);
 
   $("#chkColorful").checked = Boolean(meta.rainbow_only || md.colorful);
@@ -2310,7 +2362,7 @@ function renderLabStats() {
     const extra = ev.dir === "UP" && ev.ms !== null
       ? ` · ${state.lang === "tr" ? "basılı" : "hold"} ${ev.ms}ms`
       : ev.chatter
-      ? ` · ⚠ CHATTER (${ev.ms}ms!)`
+      ? ` · [CHATTER ${ev.ms}ms]`
       : "";
     line.appendChild(createEl("span", cls, `${ev.dir.padEnd(4)} ${ev.label} (${ev.hid})${extra}`));
     stream.appendChild(line);
@@ -2450,10 +2502,12 @@ function renderQuickModes() {
     btn.type = "button";
     const isAct = state.activeBuiltinModeId === mode.id;
     btn.className = `quick-mode-btn ${isAct ? "active" : ""} ${state.applyingBuiltinMode ? "busy" : ""}`;
-    btn.style.setProperty("--mode-accent", mode.accent || "#6366f1");
+    btn.style.setProperty("--mode-accent", mode.accent || "#ff5a1f");
     btn.title = mode[`desc_${state.lang}`] || mode.name;
 
-    btn.appendChild(createEl("span", "quick-mode-icon", mode.icon || "✦"));
+    const iconWrap = createEl("span", "quick-mode-icon");
+    iconWrap.appendChild(createModeSvg(mode.id));
+    btn.appendChild(iconWrap);
     const meta = createEl("div", "quick-mode-meta");
     meta.appendChild(createEl("span", "quick-mode-name", mode[state.lang] || mode.name));
     meta.appendChild(createEl("span", "quick-mode-specs", mode[`specs_${state.lang}`] || ""));
@@ -2492,7 +2546,7 @@ async function applyBuiltinMode(mode) {
     renderSceneDeck();
     renderSettingsSelects();
     toast(
-      `${mode.icon || ""} ${mode[state.lang] || mode.name} ${state.lang === "tr" ? "aktif" : "activated"}! (${mode[`specs_${state.lang}`] || ""})`,
+      `${mode[state.lang] || mode.name} ${state.lang === "tr" ? "aktif" : "activated"} (${mode[`specs_${state.lang}`] || ""})`,
       "ok"
     );
   } catch (err) {
@@ -2523,7 +2577,7 @@ function renderWatcherProfileDropdowns() {
       for (const bm of state.builtinModes) {
         const opt = document.createElement("option");
         opt.value = bm.id;
-        opt.textContent = `${bm.icon || ""} ${bm[state.lang] || bm.name}`.trim();
+        opt.textContent = bm[state.lang] || bm.name;
         grp.appendChild(opt);
       }
       sel.appendChild(grp);
@@ -2699,7 +2753,7 @@ function buildCommandRegistry() {
   // 0. Built-in Quick Modes (Gaming, Coding, Night, Eco, Studio)
   for (const bm of state.builtinModes) {
     cmds.push({
-      title: `${bm.icon || ""} ${isTr ? "Mod" : "Mode"}: ${bm[state.lang] || bm.name} (${bm[`specs_${state.lang}`] || ""})`.trim(),
+      title: `${isTr ? "Mod" : "Mode"}: ${bm[state.lang] || bm.name} — ${bm[`specs_${state.lang}`] || ""}`,
       keywords: `mode mod profil profile ${bm.tr} ${bm.en} ${bm.desc_tr} ${bm.desc_en} fps dev gaming coding oyun kodlama gece eco`,
       cat: isTr ? "Hızlı Mod" : "Quick Mode",
       run: () => applyBuiltinMode(bm),
@@ -2889,9 +2943,14 @@ function initSwatches() {
 
 function wireEvents() {
   // Navigation tabs
-  $$(".nav-pill").forEach((btn) => {
+  $$(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
+
+  // Light-dismiss fallback for browsers without native <dialog closedby="any">
+  attachLightDismissFallback($("#commandPaletteDialog"));
+  attachLightDismissFallback($("#confirmDialog"));
+  attachLightDismissFallback($("#promptDialog"));
 
   // Command Palette trigger + Ctrl+K global shortcut
   $("#btnCommandPalette").addEventListener("click", openCommandPalette);
@@ -2921,9 +2980,7 @@ function wireEvents() {
       }
     }
   });
-  $("#commandPaletteDialog").addEventListener("click", (e) => {
-    if (e.target === $("#commandPaletteDialog")) $("#commandPaletteDialog").close();
-  });
+  // (Dialog light-dismiss handled declaratively via closedby="any" + attachLightDismissFallback)
 
   window.addEventListener("keydown", (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k" && !state.recording && document.activeElement !== $("#keyCaptureBox")) {
@@ -2965,6 +3022,7 @@ function wireEvents() {
   });
 
   $("#sliderBrightness").addEventListener("input", (e) => {
+    syncSlider(e.target);
     const hw = state.lighting.active_hw;
     const md = getActiveModeData();
     const val = parseInt(e.target.value, 10);
@@ -2974,6 +3032,7 @@ function wireEvents() {
   });
 
   $("#sliderSpeed").addEventListener("input", (e) => {
+    syncSlider(e.target);
     const hw = state.lighting.active_hw;
     const md = getActiveModeData();
     const val = parseInt(e.target.value, 10);
@@ -3093,6 +3152,7 @@ function wireEvents() {
     chip.addEventListener("click", () => paintZone(chip.dataset.zone));
   });
   $("#sliderGradAngle").addEventListener("input", (e) => {
+    syncSlider(e.target);
     $("#valGradAngle").textContent = `${e.target.value}°`;
   });
   $("#btnApplyGradient").addEventListener("click", applySpatialGradient);
@@ -3130,10 +3190,10 @@ function wireEvents() {
   });
 
   // Keymap layer switcher & categories
-  $$("#layerSwitchWrap .seg-mini-btn").forEach((btn) => {
+  $$("#layerSwitchWrap .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.activeLayer = parseInt(btn.dataset.layer, 10);
-      $$("#layerSwitchWrap .seg-mini-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      $$("#layerSwitchWrap .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
       renderKeyboardLabels();
       renderKeymapInspector();
       renderModifiedKeysList();
@@ -3459,10 +3519,10 @@ function wireEvents() {
   });
 
   // Test Lab controls
-  $$("#labModeSwitchWrap .seg-mini-btn").forEach((btn) => {
+  $$("#labModeSwitchWrap .seg-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.lab.mode = btn.dataset.labmode;
-      $$("#labModeSwitchWrap .seg-mini-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      $$("#labModeSwitchWrap .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
       renderKeyboardLabels();
     });
   });
@@ -3625,6 +3685,7 @@ async function bootstrap() {
   buildKeyboard();
   initSwatches();
   wireEvents();
+  $$('input[type="range"]').forEach(syncSlider);
   applyTranslations();
   renderMacroList();
   renderSceneDeck();

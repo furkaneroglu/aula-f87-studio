@@ -39,42 +39,30 @@ def _render_icon_png(size: int) -> bytes:
                 rows.extend((0, 0, 0, 0))
                 continue
 
-            # Subtle dark gradient background (#0d101b -> #15192b)
-            r = int(13 + nx * 10 + ny * 8)
-            g = int(16 + nx * 11 + ny * 9)
-            b = int(27 + nx * 18 + ny * 14)
-            a = 255
+            # Matte anodized graphite background (#111114)
+            r, g, b, a = 17, 17, 20, 255
 
-            # Outer subtle indigo/cyan border
+            # Hairline anodized frame border
             if dist > 0.215:
-                t = (nx + ny) * 0.5
-                r = int(99 * (1 - t) + 34 * t)
-                g = int(102 * (1 - t) + 211 * t)
-                b = int(241 * (1 - t) + 238 * t)
+                r, g, b = 50, 50, 59
 
             # Keyboard frame outline (x: 0.14..0.86, y: 0.27..0.73)
             in_frame = 0.14 <= nx <= 0.86 and 0.27 <= ny <= 0.73
             in_inner = 0.195 <= nx <= 0.805 and 0.325 <= ny <= 0.675
             if in_frame and not in_inner:
-                t = (nx - 0.14) / 0.72
-                r = int(110 * (1 - t) + 34 * t)
-                g = int(115 * (1 - t) + 211 * t)
-                b = int(248 * (1 - t) + 238 * t)
+                r, g, b = 237, 237, 240
 
-            # Keycaps row 1 (4 glowing keys)
+            # Keycaps row 1 (signal-orange Esc + crisp off-white keys)
             if 0.37 <= ny <= 0.48:
                 for idx, (x0, x1) in enumerate([(0.24, 0.34), (0.38, 0.48), (0.52, 0.62), (0.66, 0.76)]):
                     if x0 <= nx <= x1:
-                        cols = [(129, 140, 248), (96, 165, 250), (56, 189, 248), (34, 211, 238)]
+                        cols = [(255, 90, 31), (237, 237, 240), (237, 237, 240), (147, 147, 157)]
                         r, g, b = cols[idx]
                         break
 
-            # Spacebar row (gradient bar)
+            # Spacebar row (crisp off-white)
             if 0.54 <= ny <= 0.63 and 0.28 <= nx <= 0.72:
-                t = (nx - 0.28) / 0.44
-                r = int(99 * (1 - t) + 34 * t)
-                g = int(102 * (1 - t) + 211 * t)
-                b = int(241 * (1 - t) + 238 * t)
+                r, g, b = 237, 237, 240
 
             rows.extend((r, g, b, a))
 
