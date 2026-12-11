@@ -190,6 +190,14 @@ class TestHidProtocolStateMachine(unittest.TestCase):
         self.assertEqual(write_order, ["rgb", "cfg:1"])
         self.assertEqual(bytes(sim_rgb[483:490]), sim_psd)
 
+    def test_power_byte_decoding(self) -> None:
+        # Discharging on battery
+        self.assertEqual(AulaF87Driver._decode_power_bytes(37, 0x00), (37, False, False))
+        # Actively charging over USB (high nibble != 0, low nibble == 0)
+        self.assertEqual(AulaF87Driver._decode_power_bytes(39, 0x10), (39, True, False))
+        # Fully charged over USB (high nibble != 0, low nibble != 0)
+        self.assertEqual(AulaF87Driver._decode_power_bytes(39, 0x11), (100, False, True))
+
     def test_macro_compiler_and_wireless_limit(self) -> None:
         blob = AulaF87Driver.compile_macros([{
             "name": "Click",

@@ -666,15 +666,14 @@ class AulaF87Driver:
             online = True
             battery = None
             charging = False
+            charge_full = False
             if self._mode == "wireless":
                 online = self._check_wireless_online()
                 if online:
                     try:
                         pwr = self._3632_read(0x4A, 0, 2, retries=2)
                         if len(pwr) >= 2:
-                            battery = min(100, max(0, int(pwr[0])))
-                            flags = pwr[1]
-                            charging = ((flags & 0xF0) != 0) and ((flags & 0x0F) == 0)
+                            battery, charging, charge_full = self._decode_power_bytes(pwr[0], pwr[1])
                     except Exception:
                         pass
             else:
@@ -682,9 +681,7 @@ class AulaF87Driver:
                 try:
                     pwr = self._g5kb_access(2, 0x87, 0x02, b"", 2)
                     if len(pwr) >= 2:
-                        battery = min(100, max(0, int(pwr[0])))
-                        flags = pwr[1]
-                        charging = ((flags & 0xF0) != 0) and ((flags & 0x0F) == 0)
+                        battery, charging, charge_full = self._decode_power_bytes(pwr[0], pwr[1])
                 except Exception:
                     try:
                         self.read_led_cfg_raw()
@@ -701,7 +698,18 @@ class AulaF87Driver:
                 "fw_version": f"0x{self._fw_version:04X}",
                 "battery": battery,
                 "charging": charging,
+                "charge_full": charge_full,
             }
+
+    @staticmethod
+    def _decode_power_bytes(level_byte: int, flags_byte: int) -> tuple[int, bool, bool]:
+        """Decode OEM ReadPower (level, flags) bytes into (battery_pct, charging, charge_full)."""
+        usb_power = (flags_byte & 0xF0) != 0
+        low_nibble = flags_byte & 0x0F
+        charging = usb_power and (low_nibble == 0)
+        charge_full = usb_power and (low_nibble != 0)
+        pct = 100 if charge_full else min(100, max(0, int(level_byte)))
+        return pct, charging, charge_full
 
     def read_led_cfg_raw(self) -> bytearray:
         with self._lock:

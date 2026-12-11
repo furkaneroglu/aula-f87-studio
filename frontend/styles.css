@@ -238,6 +238,18 @@ html, body {
   transition: width 0.3s ease, background 0.3s ease;
 }
 
+.battery-fill.charging {
+  background: linear-gradient(90deg, #10b981, #22d3ee, #10b981) !important;
+  background-size: 200% 100% !important;
+  animation: batChargeFlow 1.6s linear infinite;
+}
+
+@keyframes batChargeFlow {
+  0% { width: 25%; background-position: 0% 50%; }
+  50% { width: 100%; background-position: 100% 50%; }
+  100% { width: 25%; background-position: 0% 50%; }
+}
+
 .icon-btn {
   width: 34px;
   height: 34px;

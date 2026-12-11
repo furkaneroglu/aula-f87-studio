@@ -135,9 +135,12 @@ def main() -> None:
 
     built = ROOT / "dist" / "AulaF87Studio.exe"
     target = ROOT / "AulaF87Studio.exe"
-    shutil.copy2(built, target)
-    size_mb = target.stat().st_size / (1024 * 1024)
-    print(f"Built successfully: {target} ({size_mb:.2f} MB)")
+    size_mb = built.stat().st_size / (1024 * 1024)
+    try:
+        shutil.copy2(built, target)
+        print(f"Built successfully: {target} ({size_mb:.2f} MB)")
+    except PermissionError:
+        print(f"Built successfully: {built} ({size_mb:.2f} MB) — root copy skipped because AulaF87Studio.exe is currently running.")
 
 
 if __name__ == "__main__":

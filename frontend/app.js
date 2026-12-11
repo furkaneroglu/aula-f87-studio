@@ -1084,10 +1084,27 @@ function renderStatus() {
     fw.textContent = `${st.vid}:${st.pid} · FW ${st.fw_version}`;
     if (st.battery !== null && st.battery !== undefined) {
       batChip.classList.remove("hidden");
-      $("#batteryText").textContent = `${st.battery}%${st.charging ? " ⚡" : ""}`;
       const fill = $("#batteryFill");
-      fill.style.width = `${st.battery}%`;
-      fill.style.background = st.battery <= 20 ? "var(--danger)" : st.battery <= 45 ? "var(--warn)" : "var(--success)";
+      if (st.charging) {
+        $("#batteryText").textContent = state.lang === "tr" ? "⚡ Şarj" : "⚡ Charging";
+        fill.classList.add("charging");
+        fill.style.width = "100%";
+        batChip.title = state.lang === "tr"
+          ? `USB şarjı aktif (son ölçüm: %${st.battery} — klavye donanımı şarj sırasında canlı % güncellemez, tam dolunca %100 gösterir)`
+          : `USB charging active (last reading: ${st.battery}% — keyboard firmware freezes live % while charging and reports 100% when full)`;
+      } else if (st.charge_full) {
+        $("#batteryText").textContent = state.lang === "tr" ? "100% ✓" : "100% ✓";
+        fill.classList.remove("charging");
+        fill.style.width = "100%";
+        fill.style.background = "var(--success)";
+        batChip.title = state.lang === "tr" ? "Pil tam dolu (%100)" : "Battery fully charged (100%)";
+      } else {
+        $("#batteryText").textContent = `${st.battery}%`;
+        fill.classList.remove("charging");
+        fill.style.width = `${st.battery}%`;
+        fill.style.background = st.battery <= 20 ? "var(--danger)" : st.battery <= 45 ? "var(--warn)" : "var(--success)";
+        batChip.title = state.lang === "tr" ? `Pil seviyesi: %${st.battery}` : `Battery level: ${st.battery}%`;
+      }
     } else {
       batChip.classList.add("hidden");
     }
