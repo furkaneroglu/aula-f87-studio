@@ -1172,12 +1172,17 @@ class AulaF87Driver:
                 time.sleep(0.06)
 
             if lighting or profile.get("settings"):
+                modes_patch = lighting.get("modes")
+                has_palette = isinstance(modes_patch, dict) and any(
+                    isinstance(m, dict) and bool(m.get("palette"))
+                    for m in modes_patch.values()
+                )
                 self.apply_lighting_and_settings(
                     active_hw=lighting.get("active_hw"),
-                    modes_patch=lighting.get("modes"),
-                    write_palette=bool(lighting.get("modes")),
+                    modes_patch=modes_patch,
+                    write_palette=has_palette,
                     settings=profile.get("settings") or lighting.get("settings"),
-                    game_group=group,
+                    game_group=group if ("game_group" in lighting or per_key) else None,
                 )
 
             return self.full_sync()

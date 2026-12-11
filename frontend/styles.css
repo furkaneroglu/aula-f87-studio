@@ -1627,6 +1627,86 @@ input[type="color"]::-webkit-color-swatch { border: none; border-radius: 6px; }
 .watcher-add-row .select-input { min-width: 155px; max-width: 220px; }
 .watcher-add-row .text-input { min-width: 150px; flex: 1; }
 
+/* Quick Hardware Mode Profiles Bar */
+.quick-modes-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.quick-modes-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.quick-modes-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .quick-modes-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.quick-mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 18, 28, 0.78);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  min-width: 0;
+}
+.quick-mode-btn:hover:not(:disabled) {
+  background: rgba(24, 28, 42, 0.95);
+  border-color: var(--mode-accent, rgba(129, 140, 248, 0.55));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -10px var(--mode-accent, rgba(99, 102, 241, 0.5));
+}
+.quick-mode-btn.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(15, 18, 28, 0.92));
+  border-color: var(--mode-accent, #6366f1);
+  box-shadow: 0 0 0 1px var(--mode-accent, #6366f1), 0 8px 22px -8px var(--mode-accent, rgba(99, 102, 241, 0.55));
+}
+.quick-mode-btn.busy { opacity: 0.7; pointer-events: none; }
+.quick-mode-icon {
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.quick-mode-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.quick-mode-name {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quick-mode-specs {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: transparent; }

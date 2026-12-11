@@ -328,3 +328,171 @@ def describe_hw_code(hw_hex: str, lang: str = "tr", macro_names: list | None = N
         return "FN" if b1 == 0 else f"FN{b1 + 1}"
 
     return f"HW:{hw_hex.upper()}"
+
+
+def _build_gaming_per_key() -> dict[str, list[int]]:
+    wasd = {"K33", "K50", "K51", "K52"}
+    arrows = {"K76", "K85", "K86", "K87"}
+    nums = {"K15", "K16", "K17", "K18", "K19", "K20"}
+    action_mods = {"K64", "K78", "K81", "K31", "K35"}  # Shift, Ctrl, Space, Tab, R
+    out: dict[str, list[int]] = {}
+    for k in KEYS:
+        kid = k["id"]
+        mat = str(k["mat"])
+        if kid in wasd:
+            out[mat] = [255, 25, 65]        # Crimson WASD
+        elif kid == "K1":
+            out[mat] = [255, 165, 0]        # Amber Esc
+        elif kid in action_mods:
+            out[mat] = [30, 130, 255]       # Electric blue movement/reload keys
+        elif kid in nums:
+            out[mat] = [170, 80, 255]       # Violet weapon slots 1-6
+        elif kid in arrows:
+            out[mat] = [0, 225, 255]        # Cyan arrows
+        else:
+            out[mat] = [12, 16, 36]         # Deep midnight ambient
+    return out
+
+
+def _build_coding_per_key() -> dict[str, list[int]]:
+    symbols = {"K25", "K26", "K42", "K43", "K60", "K61", "K62", "K72", "K73", "K74", "K88", "K14"}
+    nav = {"K28", "K29", "K30", "K46", "K47", "K48", "K76", "K85", "K86", "K87"}
+    mods = {"K1", "K27", "K31", "K49", "K63", "K64", "K75", "K77", "K78", "K79", "K80", "K81", "K82", "K83", "K84"}
+    out: dict[str, list[int]] = {}
+    for k in KEYS:
+        kid = k["id"]
+        mat = str(k["mat"])
+        if kid in symbols:
+            out[mat] = [16, 235, 165]       # Emerald code brackets & punctuation
+        elif kid in nav:
+            out[mat] = [34, 211, 238]       # Cyan navigation & arrows
+        elif k["y"] == 0 and k["x"] >= 1.5 and k["x"] < 15:
+            out[mat] = [168, 85, 247]       # Soft purple F1-F12 debug keys
+        elif kid in mods:
+            out[mat] = [99, 102, 241]       # Indigo modifiers & Enter/Tab
+        else:
+            out[mat] = [165, 218, 255]      # Crisp ice-blue alphas & numbers
+    return out
+
+
+def _build_night_palette() -> list[list[int]]:
+    pal = [list(c) for c in DEFAULT_PALETTE]
+    pal[0] = [255, 138, 42]  # Warm amber eye-care glow in slot 0
+    return pal
+
+
+# Curated built-in smart modes combining custom RGB/lighting, debounce sensitivity, and wireless sleep
+BUILTIN_PROFILES = [
+    {
+        "id": "builtin-gaming",
+        "name": "Oyun (FPS)",
+        "tr": "Oyun (FPS)",
+        "en": "Gaming (FPS)",
+        "desc_tr": "WASD vurgulu RGB, en hızlı tepki (Aşama 1), 10 dk uyku",
+        "desc_en": "WASD spotlight RGB, ultra-fast debounce (Stage 1), 10m sleep",
+        "specs_tr": "Aşama 1 · 10 dk · FPS RGB",
+        "specs_en": "Stage 1 · 10m · FPS RGB",
+        "icon": "🎮",
+        "accent": "#ef4444",
+        "lighting": {
+            "active_hw": 21,
+            "game_group": 0,
+            "modes": {
+                "21": {"hw": 21, "brightness": 4},
+            },
+            "settings": {"debounce": 1, "sleep": 20},
+        },
+        "per_key": _build_gaming_per_key(),
+        "settings": {"debounce": 1, "sleep": 20},
+    },
+    {
+        "id": "builtin-coding",
+        "name": "Kodlama",
+        "tr": "Kodlama",
+        "en": "Coding",
+        "desc_tr": "Kod sembolleri & navigasyon vurgulu RGB, dengeli tepki, 5 dk uyku",
+        "desc_en": "Syntax symbols & nav spotlight RGB, balanced debounce, 5m sleep",
+        "specs_tr": "Aşama 2 · 5 dk · Dev RGB",
+        "specs_en": "Stage 2 · 5m · Dev RGB",
+        "icon": "💻",
+        "accent": "#22d3ee",
+        "lighting": {
+            "active_hw": 21,
+            "game_group": 1,
+            "modes": {
+                "21": {"hw": 21, "brightness": 3},
+            },
+            "settings": {"debounce": 2, "sleep": 10},
+        },
+        "per_key": _build_coding_per_key(),
+        "settings": {"debounce": 2, "sleep": 10},
+    },
+    {
+        "id": "builtin-night",
+        "name": "Gece",
+        "tr": "Gece",
+        "en": "Night",
+        "desc_tr": "Göz yormayan sıcak kehribar %25 ışık, konforlu tepki, 2 dk uyku",
+        "desc_en": "Eye-care warm amber 25% glow, comfortable debounce, 2m sleep",
+        "specs_tr": "Aşama 3 · 2 dk · %25 Amber",
+        "specs_en": "Stage 3 · 2m · 25% Amber",
+        "icon": "🌙",
+        "accent": "#f59e0b",
+        "lighting": {
+            "active_hw": 1,
+            "modes": {
+                "1": {
+                    "hw": 1,
+                    "brightness": 1,
+                    "speed": 2,
+                    "colorful": False,
+                    "color_slot": 0,
+                    "palette": _build_night_palette(),
+                },
+            },
+            "settings": {"debounce": 3, "sleep": 4},
+        },
+        "per_key": None,
+        "settings": {"debounce": 3, "sleep": 4},
+    },
+    {
+        "id": "builtin-eco",
+        "name": "Pil Tasarrufu",
+        "tr": "Pil Tasarrufu",
+        "en": "Eco Battery",
+        "desc_tr": "Işıklar kapalı, 1 dk hızlı uyku ile maksimum 2.4G pil ömrü",
+        "desc_en": "LEDs off with 1m sleep timer for maximum 2.4G battery life",
+        "specs_tr": "Aşama 2 · 1 dk · Işık Kapalı",
+        "specs_en": "Stage 2 · 1m · LEDs Off",
+        "icon": "⚡",
+        "accent": "#10b981",
+        "lighting": {
+            "active_hw": 0,
+            "settings": {"debounce": 2, "sleep": 2},
+        },
+        "per_key": None,
+        "settings": {"debounce": 2, "sleep": 2},
+    },
+    {
+        "id": "builtin-studio",
+        "name": "Stüdyo RGB",
+        "tr": "Stüdyo RGB",
+        "en": "Studio RGB",
+        "desc_tr": "Canlı %100 Gökkuşağı akışı, dengeli tepki, 5 dk uyku",
+        "desc_en": "Vibrant 100% Rainbow flow, balanced debounce, 5m sleep",
+        "specs_tr": "Aşama 2 · 5 dk · Gökkuşağı",
+        "specs_en": "Stage 2 · 5m · Rainbow",
+        "icon": "🌈",
+        "accent": "#a855f7",
+        "lighting": {
+            "active_hw": 3,
+            "modes": {
+                "3": {"hw": 3, "brightness": 4, "speed": 3, "colorful": True},
+            },
+            "settings": {"debounce": 2, "sleep": 10},
+        },
+        "per_key": None,
+        "settings": {"debounce": 2, "sleep": 10},
+    },
+]
+

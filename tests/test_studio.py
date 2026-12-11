@@ -25,7 +25,7 @@ from hid_driver import (
     RGB_TAB_LEN,
     WIRELESS_MAX_MACRO_BYTES,
 )
-from keymap_data import DEFAULT_PALETTE, HW_TO_MODE, KEYS, LIGHTING_MODES, SPECIAL_ACTIONS
+from keymap_data import BUILTIN_PROFILES, DEFAULT_PALETTE, HW_TO_MODE, KEYS, LIGHTING_MODES, SPECIAL_ACTIONS
 from profiles import StudioStore, validate_matrix, validate_profile
 from server import start_server
 
@@ -83,6 +83,23 @@ class TestKeymapAndProfiles(unittest.TestCase):
             reloaded = StudioStore(path=p)
             self.assertEqual(reloaded.get_scene_names(), ["FPS", "Dev", "Night", "Edit", "Chill"])
             self.assertEqual(reloaded.get_auto_switch()["rules"][0]["exe"], "Code.exe")
+
+    def test_builtin_profiles_valid_and_lookup(self) -> None:
+        self.assertEqual(len(BUILTIN_PROFILES), 5)
+        ids = {p["id"] for p in BUILTIN_PROFILES}
+        self.assertIn("builtin-gaming", ids)
+        self.assertIn("builtin-coding", ids)
+        self.assertIn("builtin-night", ids)
+        for bp in BUILTIN_PROFILES:
+            cleaned = validate_profile(bp)
+            self.assertEqual(cleaned["id"], bp["id"])
+        with tempfile.TemporaryDirectory() as td:
+            store = StudioStore(path=Path(td) / "state.json")
+            gaming = store.get_profile("builtin-gaming")
+            self.assertIsNotNone(gaming)
+            self.assertEqual(gaming["settings"]["debounce"], 1)
+            self.assertEqual(gaming["settings"]["sleep"], 20)
+            self.assertEqual(len(gaming["per_key"]), 88)
 
     def test_schema_validation(self) -> None:
         bad_profiles = [

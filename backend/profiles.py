@@ -15,6 +15,8 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from keymap_data import BUILTIN_PROFILES
+
 HEX8_RE = re.compile(r"^[0-9a-fA-F]{8}$")
 VALID_HW_MODES = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21}
 
@@ -340,7 +342,10 @@ class StudioStore:
             for p in self._state["profiles"]:
                 if p["id"] == pid:
                     return json.loads(json.dumps(p))
-            return None
+        for bp in BUILTIN_PROFILES:
+            if bp["id"] == pid:
+                return json.loads(json.dumps(bp))
+        return None
 
     def get_scene_names(self) -> list[str]:
         with self._lock:

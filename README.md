@@ -12,6 +12,7 @@
 ## Highlights
 
 - **Interactive 88-Key ISO Visual Keyboard** — Live 60 FPS RGB simulator with instant **TR-Q / US** keycap legend toggle and **Turkish / English** UI localization.
+- **1-Click Quick Hardware Modes** — Built-in **Gaming (FPS)**, **Coding**, **Night**, **Eco Battery**, and **Studio RGB** profiles right below the keyboard that switch custom Per-Key/lighting colors, debounce actuation sensitivity (Stage 1–3), and wireless sleep timer in one click (and can also be bound directly to apps in Auto-Switch).
 - **Full Onboard Lighting Engine** — All 20 hardware effects with brightness, speed, multi-color/rainbow toggle, 7-slot per-effect color palette, and serialized write queuing.
 - **5-Scene Onboard RGB Deck + Design Studio** — Unlock all **5 onboard flash Per-Key RGB slots (`S1–S5`)**, paint with **Brush / Eyedropper / Eraser / Mirror Symmetry**, **Undo/Redo (`Ctrl+Z`/`Ctrl+Y`)**, **1-click Zone Paint** (`WASD`, `F1–F12`, `1–0`, Arrows, Modifiers, Alphas), **2-color Spatial Gradient Generator**, and 6 curated themes.
 - **Dual-Layer Keymap Remapper** — Remap **Layer 0 (Default)** and **Layer 1 (FN1)** with key capture (left/right modifier aware), combos, multimedia, mouse, system, keyboard hardware controls, and macros.

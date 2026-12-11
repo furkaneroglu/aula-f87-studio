@@ -32,6 +32,7 @@ from hid_driver import (
     WIRELESS_MAX_MACRO_BYTES,
 )
 from keymap_data import (
+    BUILTIN_PROFILES,
     DEBOUNCE_OPTIONS,
     DEFAULT_PALETTE,
     HID_KEY_NAMES,
@@ -61,21 +62,26 @@ class StudioContext:
             lighting = profile.get("lighting") or {}
             group = lighting.get("game_group")
             active_hw = lighting.get("active_hw")
-            if active_hw == 21 and profile.get("per_key"):
+            per_key = profile.get("per_key")
+            if active_hw == 21 and per_key:
                 self.driver.write_per_key_rgb(
-                    profile["per_key"],
+                    per_key,
                     group=int(group or 0),
-                    activate_mode=True,
+                    activate_mode=False,
                     merge=False,
                     allow_empty=True,
                 )
-                return
-            if lighting:
+            if lighting or profile.get("settings"):
+                modes_patch = lighting.get("modes")
+                has_palette = isinstance(modes_patch, dict) and any(
+                    isinstance(m, dict) and bool(m.get("palette"))
+                    for m in modes_patch.values()
+                )
                 self.driver.apply_lighting_and_settings(
                     active_hw=active_hw,
-                    modes_patch=lighting.get("modes"),
-                    write_palette=False,
-                    settings=None,
+                    modes_patch=modes_patch,
+                    write_palette=has_palette,
+                    settings=profile.get("settings") or lighting.get("settings"),
                     game_group=int(group) if group is not None else None,
                 )
         else:
@@ -104,10 +110,20 @@ def make_handler(ctx: StudioContext):
                 hosts.add(f"localhost:{port}")
             return hosts
 
+        def _drain_unread_body(self) -> None:
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if 0 < length <= 65536:
+                    self.rfile.read(length)
+            except Exception:
+                pass
+
         def _check_local_origin(self, require_same_origin: bool = False) -> bool:
             """Prevent DNS rebinding and cross-origin CSRF against the local HID bridge."""
             host = (self.headers.get("Host") or "").strip().lower()
             if host and host not in self._allowed_hosts():
+                if self.command == "POST":
+                    self._drain_unread_body()
                 self._send_json({"ok": False, "error": "Forbidden host header."}, 403)
                 return False
 
@@ -116,10 +132,12 @@ def make_handler(ctx: StudioContext):
                 if origin:
                     allowed_origins = {f"http://{h}" for h in self._allowed_hosts()}
                     if origin not in allowed_origins:
+                        self._drain_unread_body()
                         self._send_json({"ok": False, "error": "Cross-origin request blocked."}, 403)
                         return False
                 sec_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
                 if sec_site and sec_site not in ("same-origin", "none"):
+                    self._drain_unread_body()
                     self._send_json({"ok": False, "error": "Cross-site request blocked."}, 403)
                     return False
             return True
@@ -200,6 +218,7 @@ def make_handler(ctx: StudioContext):
                         "auto_switch": saved["auto_switch"],
                         "macros": saved["macros"],
                         "profiles": saved["profiles"],
+                        "builtin_modes": BUILTIN_PROFILES,
                         "macro_limits": {
                             "wireless": WIRELESS_MAX_MACRO_BYTES,
                             "wired": WIRED_MAX_MACRO_BYTES,

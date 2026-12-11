@@ -138,6 +138,7 @@ const I18N = {
     no_profiles: "Henüz kayıtlı profil yok. Mevcut klavye ayarlarınızı kaydedin.",
     no_macro_steps: "Henüz adım yok. 'Kayda Başla'ya tıklayın veya 'Metinden Oluştur'u deneyin.",
     sync_required: "Önce klavyeye bağlanın ve senkronize edin.",
+    quick_modes_label: "Hızlı Modlar",
   },
   en: {
     subtitle: "Mechanical Keyboard Control Center",
@@ -276,6 +277,7 @@ const I18N = {
     no_profiles: "No saved profiles yet. Save your current keyboard setup.",
     no_macro_steps: "No steps yet. Click 'Start Recording' or try 'Text to Macro'.",
     sync_required: "Please connect and sync the keyboard first.",
+    quick_modes_label: "Quick Modes",
   },
 };
 
@@ -394,6 +396,9 @@ const state = {
   lastRecordTs: 0,
   // Profiles & Smart App Watcher
   profiles: [],
+  builtinModes: [],
+  activeBuiltinModeId: null,
+  applyingBuiltinMode: false,
   autoSwitch: { enabled: false, locked: false, default_profile_id: null, rules: [] },
   watcherStatus: { current_exe: "", active_rule_exe: null, enabled: false, locked: false },
   runningApps: [],
@@ -653,6 +658,7 @@ function applyTranslations() {
   renderKeymapInspector();
   renderModifiedKeysList();
   renderProfiles();
+  renderQuickModes();
   renderMacroList();
   renderWatcherPanel();
   renderLabStats();
@@ -1196,6 +1202,7 @@ async function syncFromDevice(silent = false, { preserveDirty = false } = {}) {
     renderLogs(data.logs);
     renderLightingPanel();
     renderSceneDeck();
+    renderQuickModes();
     renderSettingsSelects();
     renderKeyboardLabels();
     renderKeymapInspector();
@@ -1245,10 +1252,12 @@ function renderEffectsGrid() {
 }
 
 function selectLightingEffect(hw, { forceFlush = false, notify = false } = {}) {
+  state.activeBuiltinModeId = null;
   state.lighting.active_hw = hw;
   const nextMd = getActiveModeData();
   state.selectedPaletteSlot = nextMd.color_slot ?? 0;
   renderLightingPanel();
+  renderQuickModes();
   queueLightingPatch({ active_hw: hw }, { debounceMs: 140, forceFlush, notify });
 }
 
@@ -2414,37 +2423,109 @@ function updateWatcherLiveLabels() {
   }
 }
 
+function renderQuickModes() {
+  const strip = $("#quickModesStrip");
+  if (!strip) return;
+  strip.replaceChildren();
+
+  for (const mode of state.builtinModes) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const isAct = state.activeBuiltinModeId === mode.id;
+    btn.className = `quick-mode-btn ${isAct ? "active" : ""} ${state.applyingBuiltinMode ? "busy" : ""}`;
+    btn.style.setProperty("--mode-accent", mode.accent || "#6366f1");
+    btn.title = mode[`desc_${state.lang}`] || mode.name;
+
+    btn.appendChild(createEl("span", "quick-mode-icon", mode.icon || "✦"));
+    const meta = createEl("div", "quick-mode-meta");
+    meta.appendChild(createEl("span", "quick-mode-name", mode[state.lang] || mode.name));
+    meta.appendChild(createEl("span", "quick-mode-specs", mode[`specs_${state.lang}`] || ""));
+    btn.appendChild(meta);
+
+    btn.addEventListener("click", () => applyBuiltinMode(mode));
+    strip.appendChild(btn);
+  }
+}
+
+async function applyBuiltinMode(mode) {
+  if (state.applyingBuiltinMode) return;
+  if (!guardSynced()) return;
+  cancelLightingDebounce();
+  state.applyingBuiltinMode = true;
+  renderQuickModes();
+  try {
+    const res = await api("/api/device/apply-profile", {
+      method: "POST",
+      body: JSON.stringify(mode),
+    });
+    state.activeBuiltinModeId = mode.id;
+    if (res.status) state.status = res.status;
+    if (res.lighting) state.lighting = res.lighting;
+    if (res.per_key) {
+      state.perKey = res.per_key;
+      state.activeSceneGroup = res.lighting?.game_group ?? 0;
+      state.sceneCache[state.activeSceneGroup] = clonePerKey(res.per_key);
+    }
+    state.dirty.perkey = false;
+    state.selectedPaletteSlot = getActiveModeData().color_slot ?? 0;
+
+    renderStatus();
+    renderLogs(res.logs);
+    renderLightingPanel();
+    renderSceneDeck();
+    renderSettingsSelects();
+    toast(
+      `${mode.icon || ""} ${mode[state.lang] || mode.name} ${state.lang === "tr" ? "aktif" : "activated"}! (${mode[`specs_${state.lang}`] || ""})`,
+      "ok"
+    );
+  } catch (err) {
+    toast(err.message, "err");
+    await syncFromDevice(true);
+  } finally {
+    state.applyingBuiltinMode = false;
+    renderQuickModes();
+  }
+}
+
 function renderWatcherProfileDropdowns() {
   const defSel = $("#selectWatcherDefault");
   const ruleSel = $("#selectRuleProfile");
   if (!defSel || !ruleSel) return;
 
-  defSel.replaceChildren();
-  const noneOpt = document.createElement("option");
-  noneOpt.value = "";
-  noneOpt.textContent = state.lang === "tr" ? "(Yok — Değiştirme)" : "(None — Keep current)";
-  defSel.appendChild(noneOpt);
+  const populateOptions = (sel, includeNone) => {
+    sel.replaceChildren();
+    if (includeNone) {
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = state.lang === "tr" ? "(Yok — Değiştirme)" : "(None — Keep current)";
+      sel.appendChild(noneOpt);
+    }
+    if (state.builtinModes.length) {
+      const grp = document.createElement("optgroup");
+      grp.label = state.lang === "tr" ? "Hazır Modlar" : "Built-in Modes";
+      for (const bm of state.builtinModes) {
+        const opt = document.createElement("option");
+        opt.value = bm.id;
+        opt.textContent = `${bm.icon || ""} ${bm[state.lang] || bm.name}`.trim();
+        grp.appendChild(opt);
+      }
+      sel.appendChild(grp);
+    }
+    if (state.profiles.length) {
+      const grp = document.createElement("optgroup");
+      grp.label = state.lang === "tr" ? "Yerel Profiller" : "Custom Profiles";
+      for (const p of state.profiles) {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = p.name;
+        grp.appendChild(opt);
+      }
+      sel.appendChild(grp);
+    }
+  };
 
-  ruleSel.replaceChildren();
-  if (!state.profiles.length) {
-    const opt = document.createElement("option");
-    opt.value = "";
-    opt.textContent = state.lang === "tr" ? "(Önce profil kaydedin)" : "(Save a profile first)";
-    ruleSel.appendChild(opt);
-  }
-
-  for (const p of state.profiles) {
-    const o1 = document.createElement("option");
-    o1.value = p.id;
-    o1.textContent = p.name;
-    defSel.appendChild(o1);
-
-    const o2 = document.createElement("option");
-    o2.value = p.id;
-    o2.textContent = p.name;
-    ruleSel.appendChild(o2);
-  }
-
+  populateOptions(defSel, true);
+  populateOptions(ruleSel, false);
   defSel.value = state.autoSwitch.default_profile_id || "";
 }
 
@@ -2485,14 +2566,16 @@ function renderWatcherPanel() {
   }
 
   for (const r of rules) {
-    const prof = state.profiles.find((p) => p.id === r.profile_id);
+    const prof = state.profiles.find((p) => p.id === r.profile_id)
+      || state.builtinModes.find((b) => b.id === r.profile_id);
+    const profLabel = prof ? (prof[state.lang] || prof.name) : r.profile_id;
     const row = createEl("div", "list-item");
     const info = document.createElement("div");
     info.appendChild(createEl("div", "list-item-title mono", r.exe));
     const modeTag = r.lighting_only
       ? (state.lang === "tr" ? "Hızlı Işık" : "Fast Lighting")
       : (state.lang === "tr" ? "Tam Profil" : "Full Profile");
-    info.appendChild(createEl("div", "list-item-sub", `→ ${prof ? prof.name : r.profile_id} · ${modeTag}`));
+    info.appendChild(createEl("div", "list-item-sub", `→ ${profLabel} · ${modeTag}`));
     row.appendChild(info);
 
     const actions = createEl("div", "list-item-actions");
@@ -2595,6 +2678,16 @@ async function applyProfileToDevice(p) {
 function buildCommandRegistry() {
   const cmds = [];
   const isTr = state.lang === "tr";
+
+  // 0. Built-in Quick Modes (Gaming, Coding, Night, Eco, Studio)
+  for (const bm of state.builtinModes) {
+    cmds.push({
+      title: `${bm.icon || ""} ${isTr ? "Mod" : "Mode"}: ${bm[state.lang] || bm.name} (${bm[`specs_${state.lang}`] || ""})`.trim(),
+      keywords: `mode mod profil profile ${bm.tr} ${bm.en} ${bm.desc_tr} ${bm.desc_en} fps dev gaming coding oyun kodlama gece eco`,
+      cat: isTr ? "Hızlı Mod" : "Quick Mode",
+      run: () => applyBuiltinMode(bm),
+    });
+  }
 
   // 1. Lighting effects
   for (const m of state.lightingModes) {
@@ -3492,6 +3585,7 @@ async function bootstrap() {
   state.hidKeyNames = data.hid_key_names;
   state.macros = data.macros || [];
   state.profiles = data.profiles || [];
+  state.builtinModes = data.builtin_modes || [];
   state.lang = data.prefs?.lang || "tr";
   state.keycapLayout = data.prefs?.keycap_layout || "tr";
   state.autoApply = data.prefs?.auto_apply ?? true;
@@ -3517,6 +3611,7 @@ async function bootstrap() {
   applyTranslations();
   renderMacroList();
   renderSceneDeck();
+  renderQuickModes();
   renderLabStats();
   startRgbLoop();
 
