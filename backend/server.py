@@ -18,7 +18,10 @@ from typing import Any
 from urllib.parse import parse_qs, unquote, urlparse
 
 BACKEND_DIR = Path(__file__).resolve().parent
-ROOT_DIR = BACKEND_DIR.parent
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    ROOT_DIR = Path(sys._MEIPASS)
+else:
+    ROOT_DIR = BACKEND_DIR.parent
 FRONTEND_DIR = ROOT_DIR / "frontend"
 
 if str(BACKEND_DIR) not in sys.path:
@@ -273,7 +276,8 @@ def make_handler(ctx: StudioContext):
             except AulaHidError as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 503)
             except Exception as exc:
-                traceback.print_exc()
+                if sys.stderr:
+                    traceback.print_exc()
                 self._send_json({"ok": False, "error": str(exc)}, 500)
 
         def do_POST(self) -> None:
@@ -407,7 +411,8 @@ def make_handler(ctx: StudioContext):
             except AulaHidError as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 503)
             except Exception as exc:
-                traceback.print_exc()
+                if sys.stderr:
+                    traceback.print_exc()
                 self._send_json({"ok": False, "error": str(exc)}, 500)
 
         def do_DELETE(self) -> None:

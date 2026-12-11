@@ -3,7 +3,14 @@ __pycache__/
 *.py[cod]
 *$py.class
 .venv/
+.venv-build/
 venv/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+AulaF87Studio.exe
 
 # Local studio state & temp files
 state.json*

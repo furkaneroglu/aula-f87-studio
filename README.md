@@ -37,21 +37,27 @@
 
 ## Quick Start (Windows)
 
-### Requirements
-- **Windows 10 / 11**
-- **Python 3.10+** (no third-party packages required)
-- Edge, Chrome, or Brave (automatically opens in clean `--app` desktop window mode; falls back to default browser)
+### Option 1: Standalone `.exe` (No Python Needed)
+1. Download **`AulaF87Studio.exe`** from the [Releases](https://github.com/furkaneroglu/aula-f87-studio/releases) page.
+2. Double-click **`AulaF87Studio.exe`** — it starts the local HID bridge and opens the app in a dedicated window automatically.
 
-### Run
-1. Clone or download this repository:
+### Option 2: Run from Source (Python 3.10+, Zero Dependencies)
+1. Clone this repository:
    ```powershell
    git clone https://github.com/furkaneroglu/aula-f87-studio.git
    cd aula-f87-studio
    ```
-2. Double-click **`Start Aula F87 Studio.bat`** — or run from terminal:
+2. Double-click **`Start Aula F87 Studio.bat`** or run:
    ```powershell
    python launch.pyw
    ```
+
+### Build `.exe` Yourself
+```powershell
+pip install pyinstaller
+python build_exe.py
+```
+This generates `AulaF87Studio.exe` (and `dist/AulaF87Studio.exe`) with the embedded icon, backend, and frontend.
 
 The local bridge binds strictly to `127.0.0.1` (with `Host`, `Origin`, and `Sec-Fetch-Site` validation to prevent DNS rebinding and cross-origin CSRF) and shuts down automatically when you close the app window.
 
